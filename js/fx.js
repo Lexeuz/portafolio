@@ -5,7 +5,9 @@
  * Both are skipped when Site.calm is true.
  */
 (() => {
-  const { $, $$, calm } = Site;
+  const { $, $$, calm, session } = Site;
+  const INTRO_MS = 1700;  // how long the opening mark stays
+  const FADE_MS = 700;    // matches the .6s opacity transition on .intro, plus a margin
 
   /* ---------- opening mark ---------- */
   const intro = $("#intro");
@@ -16,21 +18,21 @@
     dispatchEvent(new Event("introdone"));
   }
 
-  if (!intro || calm || sessionStorage.getItem("introSeen")) {
+  if (!intro || calm || session.get("introSeen")) {
     intro?.remove();
     introDone();
   } else {
-    sessionStorage.setItem("introSeen", "1");
+    session.set("introSeen", "1");
     let finished = false;
     const finish = () => {
       if (finished) return; // click and keydown can both fire
       finished = true;
       clearTimeout(timer);
       intro.classList.add("done");
-      setTimeout(() => intro.remove(), 700);
+      setTimeout(() => intro.remove(), FADE_MS);
       introDone();
     };
-    const timer = setTimeout(finish, 1700);
+    const timer = setTimeout(finish, INTRO_MS);
     intro.addEventListener("click", finish, { once: true });
     addEventListener("keydown", finish, { once: true });
   }
@@ -47,7 +49,6 @@
     if (!entry.isIntersecting) return;
     watcher.disconnect();
     objects.forEach((obj, i) => { obj.style.transitionDelay = `${i * STAGGER}ms`; });
-    desk.classList.add("in");
     requestAnimationFrame(() => requestAnimationFrame(() => desk.classList.remove("pre")));
     // clear the delays afterwards so hover feedback is instant
     setTimeout(() => objects.forEach((obj) => { obj.style.transitionDelay = ""; }), objects.length * STAGGER + 700);

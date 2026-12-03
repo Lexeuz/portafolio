@@ -15,8 +15,11 @@
   const DAMPING = 2.2;    // how fast the swing dies out
   const MAX_ANGLE = 0.9;  // radians the badge can be dragged to
   const DRAG_START = 6;   // pixels before a press counts as a drag
+  // drop-in spring: damping ratio ≈ 0.8, so it lands with a small bounce (≈ 2 %) instead of overshooting into the title
+  const DROP_STIFFNESS = 90;
+  const DROP_DAMPING = 15;
 
-  const state = { angle: 0, speed: 0, drop: calm ? 0 : -520, dropSpeed: 0, dragging: false, moved: false, startX: 0, startY: 0 };
+  const state = { angle: 0, speed: 0, drop: calm ? 0 : -520 /* starts above the screen */, dropSpeed: 0, dragging: false, moved: false, startX: 0, startY: 0 };
   let frame = 0;
   let last = 0;
 
@@ -32,7 +35,7 @@
       state.angle += state.speed * dt;
     }
     if (state.drop !== 0) {
-      state.dropSpeed += (-90 * state.drop - 9 * state.dropSpeed) * dt;
+      state.dropSpeed += (-DROP_STIFFNESS * state.drop - DROP_DAMPING * state.dropSpeed) * dt;
       state.drop += state.dropSpeed * dt;
       if (Math.abs(state.drop) < 0.3 && Math.abs(state.dropSpeed) < 0.3) state.drop = 0;
     }

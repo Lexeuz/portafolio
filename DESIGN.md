@@ -1,5 +1,5 @@
 ---
-name: Alexander Eraso Adarme
+name: Alexander Adarme
 description: A sysadmin's desk on graph paper; every object opens a real project.
 colors:
   paper: "#fbfbfa"
@@ -121,7 +121,7 @@ components:
     width: "min(960px, calc(100vw - 24px))"
 ---
 
-# Design System: Alexander Eraso Adarme
+# Design System: Alexander Adarme
 
 ## Overview
 
