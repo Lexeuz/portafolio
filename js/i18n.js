@@ -78,6 +78,7 @@ window.I18N = {
 
 window.UI = {
   es: {
+    themeToDark: "Cambiar a modo oscuro", themeToLight: "Cambiar a modo claro",
     found: (seen, total) => (seen === total ? "(¡todo descubierto!)" : `(${total - seen} por descubrir)`),
     did: "Qué hice", plan: "Qué va a cubrir", role: "Papel", stack: "Herramientas",
     visit: "Ver la web", code: "Ver en GitHub",
@@ -93,6 +94,7 @@ window.UI = {
       laptop: "Portátil: app FSP-Simulation", phone: "Móvil con MFA: Microsoft 365 para loro" },
   },
   en: {
+    themeToDark: "Switch to dark mode", themeToLight: "Switch to light mode",
     found: (seen, total) => (seen === total ? "(all found!)" : `(${total - seen} left to find)`),
     did: "What I did", plan: "What it will cover", role: "Role", stack: "Tools",
     visit: "Visit the site", code: "View on GitHub",
@@ -105,6 +107,7 @@ window.UI = {
       laptop: "Laptop: FSP-Simulation app", phone: "Phone with MFA: Microsoft 365 for loro" },
   },
   de: {
+    themeToDark: "Zum dunklen Modus wechseln", themeToLight: "Zum hellen Modus wechseln",
     found: (seen, total) => (seen === total ? "(alles entdeckt!)" : `(noch ${total - seen} zu entdecken)`),
     did: "Was ich gemacht habe", plan: "Was es abdecken wird", role: "Rolle", stack: "Werkzeuge",
     visit: "Website ansehen", code: "Auf GitHub ansehen",
