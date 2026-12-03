@@ -15,20 +15,43 @@
 
   /** The three ways an element can carry translatable text, and how to read or write it. */
   const SLOTS = [
-    { attr: "data-i18n", key: "i18n", read: (el) => el.innerHTML, write: (el, v) => { el.innerHTML = v; } },
-    { attr: "data-i18n-aria", key: "i18nAria", read: (el) => el.getAttribute("aria-label"), write: (el, v) => el.setAttribute("aria-label", v) },
-    { attr: "data-i18n-alt", key: "i18nAlt", read: (el) => el.alt, write: (el, v) => { el.alt = v; } },
+    {
+      attr: "data-i18n",
+      key: "i18n",
+      read: (el) => el.innerHTML,
+      write: (el, v) => {
+        el.innerHTML = v;
+      },
+    },
+    {
+      attr: "data-i18n-aria",
+      key: "i18nAria",
+      read: (el) => el.getAttribute("aria-label"),
+      write: (el, v) => el.setAttribute("aria-label", v),
+    },
+    {
+      attr: "data-i18n-alt",
+      key: "i18nAlt",
+      read: (el) => el.alt,
+      write: (el, v) => {
+        el.alt = v;
+      },
+    },
   ];
 
   /** Spanish text, read once from the HTML so it is never duplicated in JavaScript. */
   const spanish = {};
-  SLOTS.forEach((slot) => $$(`[${slot.attr}]`).forEach((el) => { spanish[el.dataset[slot.key]] = slot.read(el); }));
+  SLOTS.forEach((slot) =>
+    $$(`[${slot.attr}]`).forEach((el) => {
+      spanish[el.dataset[slot.key]] = slot.read(el);
+    }),
+  );
 
   const fromUrl = new URLSearchParams(location.search).get("lang");
   let lang = [fromUrl, saved.get("lang")].find((l) => LANGS.includes(l)) || "es";
 
   /** Text for a static key in the current language (falls back to Spanish). */
-  const text = (key) => (lang === "es" ? spanish[key] : I18N[lang][key] ?? spanish[key]);
+  const text = (key) => (lang === "es" ? spanish[key] : (I18N[lang][key] ?? spanish[key]));
   /** Strings built in JavaScript, in the current language. */
   const ui = () => UI[lang];
   /** Pick the current language from a { es, en, de } content object. */
@@ -41,7 +64,10 @@
     saved.set("lang", lang);
     document.documentElement.lang = lang;
     SLOTS.forEach((slot) => $$(`[${slot.attr}]`).forEach((el) => slot.write(el, text(el.dataset[slot.key]))));
-    press(langButtons, langButtons.find((b) => b.dataset.lang === lang));
+    press(
+      langButtons,
+      langButtons.find((b) => b.dataset.lang === lang),
+    );
     renderers.forEach((render) => render());
     dispatchEvent(new CustomEvent("langchange")); // theme.js relabels its button
   }
@@ -59,21 +85,29 @@
   }
   menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
   // close on: a link chosen, a click elsewhere, Escape, or keyboard focus leaving the menu
-  document.addEventListener("click", (e) => { if (!e.target.closest(".nav nav") || e.target.closest("#menu a")) setMenu(false); });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".nav nav") || e.target.closest("#menu a")) setMenu(false);
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || !menu.classList.contains("open")) return;
     setMenu(false);
     menuButton.focus();
   });
-  $(".nav nav").addEventListener("focusout", (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false); });
+  $(".nav nav").addEventListener("focusout", (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false);
+  });
   addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
 
   // highlight the menu link of the section in the middle of the screen
   const menuLinks = $$("#menu a");
-  const sectionSpy = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    menuLinks.forEach((a) => a.setAttribute("aria-current", String(a.hash === `#${entry.target.id}`)));
-  }), { rootMargin: "-45% 0px -50% 0px" });
+  const sectionSpy = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        menuLinks.forEach((a) => a.setAttribute("aria-current", String(a.hash === `#${entry.target.id}`)));
+      }),
+    { rootMargin: "-45% 0px -50% 0px" },
+  );
   $$("main section[id]").forEach((section) => sectionSpy.observe(section));
 
   /* ======================= Project sheet ======================= */
@@ -84,16 +118,26 @@
   let returnFocus = null;
 
   /** Images with captions. */
-  const shotsHtml = (shots = []) => (shots.length
-    ? `<div class="shots ${shots.length > 1 ? "two" : ""}">${shots.map((s) =>
-      `<figure><img src="${s.src}" alt="${esc(pick(s.cap))}" loading="lazy"><figcaption>${esc(pick(s.cap))}</figcaption></figure>`).join("")}</div>`
-    : "");
+  const shotsHtml = (shots = []) =>
+    shots.length
+      ? `<div class="shots ${shots.length > 1 ? "two" : ""}">${shots
+          .map(
+            (s) =>
+              `<figure><img src="${s.src}" alt="${esc(pick(s.cap))}" loading="lazy"><figcaption>${esc(pick(s.cap))}</figcaption></figure>`,
+          )
+          .join("")}</div>`
+      : "";
 
   /** Outbound links: one solid button, or several outlined ones. */
-  const linksHtml = (links = []) => (links.length
-    ? `<div class="ext">${links.map((l) =>
-      `<a href="${l.href}" target="_blank" rel="noopener" class="${links.length > 1 ? "ghost" : ""}">${esc(l.label || ui()[l.kind])}${icon("i-external")}</a>`).join("")}</div>`
-    : "");
+  const linksHtml = (links = []) =>
+    links.length
+      ? `<div class="ext">${links
+          .map(
+            (l) =>
+              `<a href="${l.href}" target="_blank" rel="noopener" class="${links.length > 1 ? "ghost" : ""}">${esc(l.label || ui()[l.kind])}${icon("i-external")}</a>`,
+          )
+          .join("")}</div>`
+      : "";
 
   /** A regular project: summary and bullets on the left, role/tools/note on the right. */
   const projectHtml = (p) => `
@@ -101,8 +145,14 @@
     <div class="cols">
       <div>
         <p class="summary">${esc(pick(p.summary))}</p>
-        ${p.did ? `<h4 class="sr">${p.plan ? ui().plan : ui().did}</h4>
-        <ul class="did">${pick(p.did).map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : ""}
+        ${
+          p.did
+            ? `<h4 class="sr">${p.plan ? ui().plan : ui().did}</h4>
+        <ul class="did">${pick(p.did)
+          .map((item) => `<li>${esc(item)}</li>`)
+          .join("")}</ul>`
+            : ""
+        }
       </div>
       <dl>
         ${p.role ? `<dt>${ui().role}</dt><dd>${esc(pick(p.role))}</dd>` : ""}
@@ -113,11 +163,16 @@
     ${linksHtml(p.links)}`;
 
   /** Labelled groups (education): "studying now" spans the full width, the rest share two columns. */
-  const blocksHtml = (p) => `<div class="blocks">${p.blocks.map((block) => `
+  const blocksHtml = (p) =>
+    `<div class="blocks">${p.blocks
+      .map(
+        (block) => `
     <section class="blk blk-${block.h}">
       <h4>${ui()[block.h]}</h4>
       ${block.items.map((item) => `<p><b>${esc(pick(item.t))}</b><span>${esc(pick(item.m))}</span></p>`).join("")}
-    </section>`).join("")}</div>`;
+    </section>`,
+      )
+      .join("")}</div>`;
 
   function fillSheet(p) {
     sheetBody.innerHTML = `
@@ -143,8 +198,12 @@
     returnFocus?.focus?.();
   });
   $("#sheet-close").addEventListener("click", () => sheet.close());
-  sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); }); // click on the backdrop
-  renderers.push(() => { if (openProject) fillSheet(openProject); });
+  sheet.addEventListener("click", (e) => {
+    if (e.target === sheet) sheet.close();
+  }); // click on the backdrop
+  renderers.push(() => {
+    if (openProject) fillSheet(openProject);
+  });
 
   /* ======================= Desk ======================= */
 
@@ -194,7 +253,9 @@
     ["pointerenter", "focus"].forEach((type) => obj.addEventListener(type, () => showTooltip(obj)));
     ["pointerleave", "blur"].forEach((type) => obj.addEventListener(type, hideTooltip));
   });
-  renderers.push(updateFound, () => deskObjects.forEach((obj) => obj.setAttribute("aria-label", ui().hot[obj.dataset.label])));
+  renderers.push(updateFound, () =>
+    deskObjects.forEach((obj) => obj.setAttribute("aria-label", ui().hot[obj.dataset.label])),
+  );
 
   /* ======================= Project list + filters ======================= */
 
@@ -205,30 +266,38 @@
   const listed = () => PROJECTS.filter((p) => p.cat !== "extra");
 
   function renderList() {
-    list.innerHTML = listed().map((p) => `
+    list.innerHTML = listed()
+      .map(
+        (p) => `
       <li data-cat="${p.cat}">
         <button class="row" data-id="${p.id}">
           <span class="thumb"><img src="${p.shots[0].src}" alt="" loading="lazy"></span>
           <span><span class="row-title">${esc(pick(p.title))}</span><span class="row-text">${esc(pick(p.short))}</span></span>
           <span class="go" aria-hidden="true">${icon("i-arrow")}</span>
         </button>
-      </li>`).join("");
+      </li>`,
+      )
+      .join("");
     applyFilter();
   }
 
   function applyFilter() {
-    $$("li", list).forEach((li) => { li.hidden = filter !== "all" && li.dataset.cat !== filter; });
+    $$("li", list).forEach((li) => {
+      li.hidden = filter !== "all" && li.dataset.cat !== filter;
+    });
   }
 
   list.addEventListener("click", (e) => {
     const row = e.target.closest(".row");
     if (row) openSheet(row.dataset.id, row);
   });
-  filterButtons.forEach((b) => b.addEventListener("click", () => {
-    filter = b.dataset.filter;
-    press(filterButtons, b);
-    applyFilter();
-  }));
+  filterButtons.forEach((b) =>
+    b.addEventListener("click", () => {
+      filter = b.dataset.filter;
+      press(filterButtons, b);
+      applyFilter();
+    }),
+  );
   renderers.push(renderList);
 
   /* ======================= Roadmap ======================= */

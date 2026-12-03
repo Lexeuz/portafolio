@@ -29,8 +29,20 @@ window.Site = (() => {
    * Without storage the page still works; it just forgets language and progress.
    */
   const store = (area) => ({
-    get(key) { try { return window[area].getItem(key); } catch { return null; } },
-    set(key, value) { try { window[area].setItem(key, value); } catch { /* storage unavailable */ } },
+    get(key) {
+      try {
+        return window[area].getItem(key);
+      } catch {
+        return null;
+      }
+    },
+    set(key, value) {
+      try {
+        window[area].setItem(key, value);
+      } catch {
+        /* storage unavailable */
+      }
+    },
   });
 
   return { $, $$, calm, esc, press, icon, saved: store("localStorage"), session: store("sessionStorage") };
