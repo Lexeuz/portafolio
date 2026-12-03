@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alexander Eraso Adarme · Sistemas y Microsoft 365</title>
+<meta name="description" content="Portafolio de Alexander Eraso Adarme: administrador de sistemas junior en Valencia, de Microsoft 365 hacia la gestión de identidades. Proyectos, camino actual y contacto.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<meta property="og:title" content="Alexander Eraso Adarme">
+<meta property="og:description" content="Sistemas y Microsoft 365 en Valencia, camino de la gestión de identidades.">
+<meta property="og:image" content="assets/img/retrato.jpg">
+</head>
+<body>
+<a class="skip" href="#sobre-mi" data-i18n="skip">Saltar al contenido</a>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-mark">
+    <svg class="intro-logo" viewBox="0 0 256 256"><path class="intro-a" fill-rule="evenodd" d="M44 216V116a84 84 0 0 1 168 0v56h-36v-12H80v56ZM80 124h96v-8a48 48 0 0 0-96 0Z"/><circle class="intro-dot" cx="194" cy="202" r="20"/></svg>
+    <p class="intro-name">alexander <b>eraso</b></p>
+  </div>
+</div>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Alexander Eraso Adarme, inicio">
+    <svg viewBox="0 0 256 256" aria-hidden="true"><path fill-rule="evenodd" d="M44 216V116a84 84 0 0 1 168 0v56h-36v-12H80v56ZM80 124h96v-8a48 48 0 0 0-96 0Z"/><circle cx="194" cy="202" r="20"/></svg>
+    <span>alexander <b>eraso</b></span>
+  </a>
+  <nav aria-label="Secciones" data-i18n-aria="navLabel">
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-i18n="menu">Menú</button>
+    <ul id="menu">
+      <li><a href="#sobre-mi" data-i18n="navAbout">Sobre mí</a></li>
+      <li><a href="#proyectos" data-i18n="navWork">Proyectos</a></li>
+      <li><a href="#camino" data-i18n="navPath">Camino</a></li>
+      <li><a href="#contacto" data-i18n="navContact">Contacto</a></li>
+    </ul>
+  </nav>
+  <div class="langs" role="group" aria-label="Idioma" data-i18n-aria="langLabel">
+    <button data-lang="es" aria-pressed="true">ES</button>
+    <button data-lang="en" aria-pressed="false">EN</button>
+    <button data-lang="de" aria-pressed="false">DE</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title"><span data-i18n="heroHi">Hola, soy</span> <b>Alexander.</b></h1>
+    <p class="lead" data-i18n="heroLead">Administro sistemas y Microsoft 365 desde Valencia y voy camino de la gestión de identidades. Antes construí software que se usa a diario: un simulador de examen con IA y una app de escritorio para una escuela de idiomas.</p>
+    <div class="actions">
+      <a class="btn" href="#proyectos" data-i18n="heroDesk">Ver mi escritorio</a>
+      <a class="btn btn-ghost" href="assets/cv/CV_Alexander_Eraso.pdf" download>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+        <span data-i18n="cv">Descargar CV</span></a>
+    </div>
+  </div>
+
+  <div class="lanyard" id="lanyard">
+    <div class="rig" id="rig">
+      <div class="strap" aria-hidden="true"></div>
+      <button class="badge" id="badge" aria-pressed="false" aria-label="Tarjeta de acceso de Alexander. Pulsa para girarla" data-i18n-aria="badgeLabel">
+        <span class="face front">
+          <span class="slot" aria-hidden="true"></span>
+          <span class="badge-top">
+            <svg viewBox="0 0 256 256" aria-hidden="true"><path fill-rule="evenodd" d="M44 216V116a84 84 0 0 1 168 0v56h-36v-12H80v56ZM80 124h96v-8a48 48 0 0 0-96 0Z"/><circle cx="194" cy="202" r="20"/></svg>
+            <span data-i18n="badgeOrg">Acceso · Valencia</span>
+          </span>
+          <img src="assets/img/retrato.jpg" alt="Retrato de Alexander Eraso Adarme" data-i18n-alt="portraitAlt" width="760" height="760" draggable="false">
+          <span class="badge-name">Alexander Eraso Adarme</span>
+          <span class="badge-role" data-i18n="badgeRole">Sistemas · Microsoft 365 → IAM</span>
+          <span class="badge-foot"><span class="granted" data-i18n="granted">Acceso concedido</span><span class="chip" aria-hidden="true"></span></span>
+        </span>
+        <span class="face back">
+          <span class="slot" aria-hidden="true"></span>
+          <span class="back-title" data-i18n="permTitle">Permisos</span>
+          <span class="perms">
+            <span><b>Microsoft 365</b> Exchange Online · <span data-i18n="permLic">licencias</span></span>
+            <span><b>Entra ID</b> MFA · <span data-i18n="permAccess">control de acceso</span></span>
+            <span><b>Active Directory</b> GPO · Windows Server</span>
+            <span><b data-i18n="permNet">Redes</b> TCP/IP · DNS · Wireshark</span>
+            <span><b data-i18n="permSec">Seguridad</b> Nmap · OpenVAS · OWASP</span>
+            <span><b data-i18n="permCode">Código</b> PowerShell · Python · SQL · TypeScript</span>
+            <span><b data-i18n="permLang">Idiomas</b> <span data-i18n="permLangs">español · inglés C1 · alemán B1</span></span>
+          </span>
+          <span class="badge-foot"><span data-i18n="permNote">Ampliando a IAM en 2027</span></span>
+        </span>
+      </button>
+    </div>
+    <p class="hint" aria-hidden="true" data-i18n="badgeHint">arrastra · toca para girar</p>
+  </div>
+</section>
+
+<section class="about" id="sobre-mi" aria-labelledby="about-title">
+  <h2 id="about-title" data-i18n="aboutTitle">Sobre mí</h2>
+  <div class="about-text">
+    <p data-i18n="about1">Soy ingeniero informático y vivo en Valencia. Empecé haciendo webs y analizando datos. Hoy administro Microsoft 365 para una escuela de idiomas en Alemania y me estoy formando para trabajar en sistemas y, después, en gestión de identidades y accesos.</p>
+    <p data-i18n="about2">Me gusta terminar lo que empiezo. Lo aprendí compitiendo con la selección de Colombia en taekwondo, baloncesto y atletismo, y lo aplico igual a un servidor que a una app.</p>
+  </div>
+  <dl class="facts">
+    <div>
+      <dt data-i18n="factEdu">Formación</dt>
+      <dd><b data-i18n="eduMaster">Máster en Ingeniería y Tecnología de Sistemas Software</b> <span>UPV · 2026–</span></dd>
+      <dd><b data-i18n="eduGrado">Grado en Ingeniería Informática</b> <span>UNIR · 2021–2025</span></dd>
+    </div>
+    <div>
+      <dt data-i18n="factExp">Experiencia</dt>
+      <dd><b data-i18n="exp1">Administrador de sistemas y desarrollador</b> <span data-i18n="exp1m">Sprachschule loro, remoto · 2026–</span></dd>
+      <dd><b data-i18n="exp2">Desarrollador web freelance</b> <span data-i18n="exp2m">Mentor 360 y proyectos propios · 2019–</span></dd>
+      <dd><b data-i18n="exp3">Analista de datos junior</b> <span>Distripolen, Cali · 2021–2022</span></dd>
+    </div>
+    <div>
+      <dt data-i18n="factCert">Certificados</dt>
+      <dd><b>Google Cybersecurity Professional</b></dd>
+      <dd><b>IBM Cybersecurity Analyst</b></dd>
+      <dd><b>Google IT Automation with Python</b></dd>
+    </div>
+    <div>
+      <dt data-i18n="factLang">Idiomas</dt>
+      <dd><b data-i18n="langEs">Español</b> <span data-i18n="native">nativo</span></dd>
+      <dd><b data-i18n="langEn">Inglés</b> <span>C1 · IELTS Academic</span></dd>
+      <dd><b data-i18n="langDe">Alemán</b> <span>B1 · TELC</span></dd>
+    </div>
+  </dl>
+</section>
+
+<section class="work" id="proyectos" aria-labelledby="work-title">
+  <h2 id="work-title" data-i18n="workTitle">Mi escritorio</h2>
+  <p class="work-hint"><span class="hint-lead"><svg class="ico spark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg><span data-i18n="workHint">Toca los objetos de mi escritorio para ver lo que he hecho</span></span> <span class="count" id="found" data-i18n="found0">(9 por descubrir)</span></p>
+
+  <div class="desk-wrap">
+  <svg class="desk" id="desk" viewBox="0 0 1200 600" role="group" aria-label="Escritorio ilustrado con proyectos" data-i18n-aria="deskLabel">
+    <defs>
+      <clipPath id="clip-mon"><rect x="352" y="132" width="316" height="178" rx="3"/></clipPath>
+      <clipPath id="clip-lap"><rect x="738" y="226" width="196" height="112" rx="2"/></clipPath>
+      <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#c9ced3"/></pattern>
+    </defs>
+
+    <!-- floor -->
+    <line x1="40" y1="560" x2="1160" y2="560" class="ln"/>
+    <ellipse cx="600" cy="562" rx="420" ry="7" fill="#eef0f2"/>
+
+    <!-- wall: calendar = roadmap -->
+    <g class="hot" data-open="camino" tabindex="0" role="button" data-label="cal">
+      <line x1="150" y1="22" x2="150" y2="34" class="ln"/>
+      <rect x="94" y="34" width="112" height="118" rx="6" fill="#fff" class="st"/>
+      <rect x="94" y="34" width="112" height="26" rx="6" fill="#1f2328"/>
+      <rect x="94" y="52" width="112" height="8" fill="#1f2328"/>
+      <text x="150" y="52" class="cal-m" id="cal-month">DIC 2026</text>
+      <g id="cal-grid"></g>
+      <circle class="pin" cx="196" cy="40" r="7"/>
+    </g>
+
+    <!-- wall: pinboard = client webs -->
+    <g class="hot" data-open="webs" tabindex="0" role="button" data-label="webs">
+      <rect x="260" y="30" width="196" height="96" rx="4" fill="#efe6d8" class="st"/>
+      <rect x="272" y="42" width="78" height="46" fill="#fff" class="st"/>
+      <image href="assets/img/web-loro.jpg" x="274" y="44" width="74" height="42" preserveAspectRatio="xMidYMin slice"/>
+      <rect x="360" y="48" width="84" height="48" fill="#fff" class="st"/>
+      <image href="assets/img/web-trec.jpg" x="362" y="50" width="80" height="44" preserveAspectRatio="xMidYMin slice"/>
+      <rect x="300" y="78" width="70" height="40" fill="#fff" class="st"/>
+      <image href="assets/img/web-distripolen.jpg" x="302" y="80" width="66" height="36" preserveAspectRatio="xMidYMin slice"/>
+      <circle cx="311" cy="44" r="3.5" fill="#ff6a1a"/><circle cx="402" cy="50" r="3.5" fill="#1f2328"/><circle cx="335" cy="80" r="3.5" fill="#1f2328"/>
+      <circle class="pin" cx="448" cy="36" r="7"/>
+    </g>
+
+    <!-- wall: taekwondo black belt = sport -->
+    <g class="hot" data-open="deporte" tabindex="0" role="button" data-label="belt">
+      <rect x="770" y="66" width="106" height="16" rx="3" fill="#1f2328"/>
+      <path d="M770 70h106" stroke="#3a434d" stroke-width="1.2"/>
+      <path d="M814 80 790 140l14 5 22-58ZM832 80l24 60-14 5-22-58Z" fill="#1f2328"/>
+      <path d="M810 60h26l4 26h-34Z" fill="#2b3138" stroke="#fbfbfa" stroke-width="1.5"/>
+      <path d="M813 64l20 18" stroke="#fbfbfa" stroke-width="1.5"/>
+      <path d="M793 131l12 4.5M853 131l-12 4.5" stroke="#e8c77a" stroke-width="3" stroke-linecap="round"/>
+      <circle class="pin" cx="880" cy="66" r="7"/>
+    </g>
+
+    <!-- wall: diploma = education -->
+    <g class="hot" data-open="formacion" tabindex="0" role="button" data-label="diploma">
+      <rect x="930" y="40" width="150" height="108" rx="3" fill="#1f2328"/>
+      <rect x="940" y="50" width="130" height="88" fill="#fff"/>
+      <rect x="948" y="58" width="114" height="72" fill="none" stroke="#e8c77a" stroke-width="1.5"/>
+      <rect x="975" y="70" width="60" height="4" rx="2" fill="#c9ced3"/>
+      <rect x="965" y="82" width="80" height="6" rx="3" fill="#1f2328"/>
+      <rect x="980" y="94" width="50" height="4" rx="2" fill="#c9ced3"/>
+      <circle cx="1040" cy="116" r="8" fill="#ff6a1a"/>
+      <circle class="pin" cx="1074" cy="46" r="7"/>
+    </g>
+
+    <!-- lamp -->
+    <line x1="700" y1="0" x2="700" y2="70" class="ln"/>
+    <path d="M680 70h40l12 22h-64Z" fill="#1f2328"/>
+    <path class="lamp-light" d="M672 92h56l70 238H602Z" fill="#fff4ea"/>
+
+    <!-- desk top -->
+    <rect x="80" y="342" width="1040" height="14" rx="3" fill="#e2c9a0"/>
+    <rect x="80" y="352" width="1040" height="4" fill="#cfb185"/>
+    <!-- legs -->
+    <path d="M130 356v204M180 356l-50 120M1070 356v204" class="ln thick"/>
+    <!-- drawers -->
+    <rect x="880" y="356" width="170" height="124" rx="4" fill="#3a434d"/>
+    <rect x="896" y="374" width="138" height="42" rx="3" fill="#47515c"/><rect x="896" y="424" width="138" height="42" rx="3" fill="#47515c"/>
+    <rect x="945" y="392" width="40" height="6" rx="3" fill="#c9ced3"/><rect x="945" y="442" width="40" height="6" rx="3" fill="#c9ced3"/>
+
+    <!-- mini rack = it-lab -->
+    <g class="hot" data-open="itlab" tabindex="0" role="button" data-label="rack">
+      <rect x="120" y="220" width="130" height="122" rx="6" fill="#2b3138"/>
+      <rect x="130" y="232" width="110" height="26" rx="3" fill="#3a434d"/>
+      <rect x="130" y="264" width="110" height="26" rx="3" fill="#3a434d"/>
+      <rect x="130" y="296" width="110" height="34" rx="3" fill="#3a434d"/>
+      <g class="leds">
+        <circle cx="142" cy="245" r="3" fill="#5ad18a"/><circle cx="152" cy="245" r="3" fill="#5ad18a"/><circle cx="162" cy="245" r="3" fill="#ff6a1a"/>
+        <circle cx="142" cy="277" r="3" fill="#5ad18a"/><circle cx="152" cy="277" r="3" fill="#5ad18a"/>
+        <circle cx="142" cy="313" r="3" fill="#5ad18a"/>
+      </g>
+      <rect x="180" y="241" width="50" height="8" rx="2" fill="#2b3138"/><rect x="180" y="273" width="50" height="8" rx="2" fill="#2b3138"/>
+      <rect x="180" y="305" width="50" height="16" rx="2" fill="url(#dots)"/>
+      <circle class="pin" cx="250" cy="300" r="7"/>
+    </g>
+
+    <!-- router = security lab -->
+    <g class="hot" data-open="seguridad" tabindex="0" role="button" data-label="router">
+      <path d="M148 212l-10-44M222 212l10-44" stroke="#1f2328" stroke-width="5" stroke-linecap="round"/>
+      <rect x="132" y="198" width="106" height="20" rx="6" fill="#f2f3f5" class="st"/>
+      <circle cx="150" cy="208" r="2.5" fill="#5ad18a"/><circle cx="160" cy="208" r="2.5" fill="#5ad18a"/><circle cx="170" cy="208" r="2.5" fill="#ff6a1a"/>
+      <circle class="pin" cx="240" cy="190" r="7"/>
+    </g>
+
+    <!-- monitor = Redetakt -->
+    <g class="hot" data-open="redetakt" tabindex="0" role="button" data-label="monitor">
+      <rect x="340" y="120" width="340" height="202" rx="10" fill="#1f2328"/>
+      <g clip-path="url(#clip-mon)"><rect x="352" y="132" width="316" height="178" fill="#22150c"/>
+      <image href="assets/img/redetakt-landing.jpg" x="352" y="132" width="316" height="178" preserveAspectRatio="xMidYMin slice"/></g>
+      <rect x="496" y="322" width="28" height="14" fill="#3a434d"/>
+      <rect x="456" y="334" width="108" height="8" rx="4" fill="#3a434d"/>
+      <circle class="pin" cx="672" cy="128" r="7"/>
+    </g>
+    <!-- keyboard + mouse -->
+    <rect x="420" y="330" width="170" height="12" rx="4" fill="#d7dbe0"/>
+    <rect x="610" y="332" width="22" height="10" rx="5" fill="#d7dbe0"/>
+
+    <!-- laptop = loro app -->
+    <g class="hot" data-open="loroapp" tabindex="0" role="button" data-label="laptop">
+      <path d="M726 216h220v130H726Z" fill="#2b3138"/>
+      <g clip-path="url(#clip-lap)"><rect x="738" y="226" width="196" height="112" fill="#f4f1ea"/>
+      <image href="assets/img/loro-app-erstgespraech.jpg" x="738" y="226" width="196" height="112" preserveAspectRatio="xMinYMin slice"/></g>
+      <path d="M704 342h264l-14 8H718Z" fill="#9aa1a8"/>
+      <circle class="pin" cx="944" cy="220" r="7"/>
+    </g>
+
+    <!-- phone on stand = M365 -->
+    <g class="hot" data-open="m365" tabindex="0" role="button" data-label="phone">
+      <path d="M1000 342l14-26h24l14 26Z" fill="#3a434d"/>
+      <rect x="1004" y="232" width="48" height="90" rx="9" fill="#1f2328" transform="rotate(-6 1028 277)"/>
+      <g transform="rotate(-6 1028 277)">
+        <rect x="1009" y="240" width="38" height="74" rx="5" fill="#fff"/>
+        <path d="M1028 256l12 5v9c0 8-5 13-12 16-7-3-12-8-12-16v-9Z" fill="#e9f0ff" stroke="#1f2328" stroke-width="2"/>
+        <path d="M1022 270l4 4 8-8" stroke="#1a7f4b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="1016" y="294" width="24" height="7" rx="3.5" fill="#ff6a1a"/>
+      </g>
+      <circle class="pin" cx="1060" cy="236" r="7"/>
+    </g>
+
+    <!-- mug + orange (decor) -->
+    <g aria-hidden="true">
+      <rect x="282" y="300" width="34" height="42" rx="5" fill="#fff" class="st"/>
+      <path d="M316 310c14 0 14 22 0 22" fill="none" stroke="#1f2328" stroke-width="3"/>
+      <svg x="288" y="310" width="22" height="22" viewBox="0 0 256 256"><path fill-rule="evenodd" fill="#1f2328" d="M44 216V116a84 84 0 0 1 168 0v56h-36v-12H80v56ZM80 124h96v-8a48 48 0 0 0-96 0Z"/><circle cx="194" cy="202" r="20" fill="#ff6a1a"/></svg>
+      <path class="steam" d="M294 292c-6-8 6-12 0-20M306 292c-6-8 6-12 0-20" fill="none" stroke="#c9ced3" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="696" cy="330" r="13" fill="#ff8a1f"/><path d="M696 317c2-6 8-7 11-6-3 4-7 6-11 6Z" fill="#4e8a3e"/>
+    </g>
+
+    <!-- under desk: basketball + running shoes (part of sport) -->
+    <g class="hot" data-open="deporte" tabindex="0" role="button" data-label="ball">
+      <circle cx="300" cy="526" r="34" fill="#e07a2e"/>
+      <path d="M266 526h68M300 492v68M276 502c14 14 14 34 0 48M324 502c-14 14-14 34 0 48" fill="none" stroke="#7a3a12" stroke-width="2.5"/>
+      <path d="M470 546c0-14 10-18 22-18 8 0 12 6 22 8l26 4c6 1 8 6 8 12H470Z" fill="#1f2328"/>
+      <path d="M520 546c0-14 10-18 22-18 8 0 12 6 22 8l26 4c6 1 8 6 8 12H520Z" fill="#ff6a1a"/>
+      <circle class="pin" cx="336" cy="492" r="7"/>
+    </g>
+  </svg>
+  <span class="desk-tip" id="desk-tip" aria-hidden="true"></span>
+  </div>
+
+  <div class="all">
+    <div class="all-head">
+      <h3 data-i18n="allTitle">O míralos todos</h3>
+      <div class="filters" role="group" aria-label="Filtrar proyectos" data-i18n-aria="filterLabel">
+        <button data-filter="all" aria-pressed="true" data-i18n="fAll">Todo</button>
+        <button data-filter="sys" aria-pressed="false" data-i18n="fSys">Sistemas</button>
+        <button data-filter="soft" aria-pressed="false" data-i18n="fSoft">Software</button>
+        <button data-filter="web" aria-pressed="false" data-i18n="fWeb">Web</button>
+      </div>
+    </div>
+    <ul class="list" id="list"></ul>
+  </div>
+</section>
+
+<section class="path" id="camino" aria-labelledby="path-title">
+  <div class="path-head">
+    <h2 id="path-title" data-i18n="pathTitle">Mi camino ahora</h2>
+    <p data-i18n="pathLead">Trece semanas, del 2 de diciembre al 7 de marzo, para pasar de cero a administrador de Microsoft 365 con la certificación MD-102. Lo documento semana a semana en mi laboratorio de GitHub.</p>
+    <p class="now" id="path-now"></p>
+  </div>
+  <ol class="weeks" id="weeks"></ol>
+  <div class="after">
+    <h3 data-i18n="afterTitle">Después</h3>
+    <ol>
+      <li><b>SC-900</b> <span data-i18n="after0">Fundamentos de seguridad, cumplimiento e identidad de Microsoft</span></li>
+      <li><b>SC-300</b> <span data-i18n="after1">Administrador de identidades y accesos de Microsoft</span></li>
+      <li><b>IAM</b> <span data-i18n="after2">PIM, revisiones de acceso y gestión de derechos en un puesto real</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contacto" aria-labelledby="contact-title">
+  <h2 id="contact-title" data-i18n="contactTitle">Hablemos</h2>
+  <p data-i18n="contactLead">Busco mi primer puesto en sistemas, soporte N2 o Microsoft 365, en Valencia, en remoto o en otro país de la UE.</p>
+  <a class="mail" href="mailto:alexandereadarme@gmail.com">alexandereadarme@gmail.com</a>
+  <ul class="links">
+    <li><a href="https://www.linkedin.com/in/alexander-adarme" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a></li>
+    <li><a href="https://github.com/Lexeuz" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.3 1.3a11.5 11.5 0 0 0-6 0C6.9 2.8 5.9 3.1 5.9 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.5 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a></li>
+    <li><a href="assets/cv/CV_Alexander_Eraso.pdf" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span data-i18n="cvShort">CV en PDF</span></a></li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Alexander Eraso Adarme · Valencia</span>
+  <a href="#top" data-i18n="toTop">Volver arriba</a>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <button class="close" id="sheet-close" aria-label="Cerrar" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="sheet-body" id="sheet-body"></div>
+</dialog>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/badge.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>
