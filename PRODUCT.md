@@ -46,14 +46,15 @@ Current path (Desktop\01 Carrera IT\Roadmap_Sistemas_IAM.html): 13 weeks, 2 Dec 
 ## Brand Commitments
 
 - Name shown: Alexander Adarme (decided by Alex 2026-12-03; never "Eraso" on the site).
-- No cybersecurity content: Alex's path is systems/M365 → IAM only (decided 2026-12-03). Existing logo and portrait on the old site (owner's own assets).
+- Cybersecurity is part of his training, not his focus: certificates and practice labs appear only inside Education, never as projects, desk objects or badge skills (decided 2026-12-03). Existing logo and portrait on the old site (owner's own assets).
 - Voice: warm, plain, first person, honest about being junior. No inflated claims.
 
 ## Evidence on Hand
 
 - CV: Desktop\01 Carrera IT\CV_Alexander_Eraso.pdf. Education: Grado Ingeniería Informática (UNIR, 2021–2025); Máster MUITSS (UPV, 2026–now).
 - Experience: freelance sysadmin & developer (Loro, 2026–now); freelance web developer (Mentor 360 and own projects, 2019–now); junior data analyst, Distripolen, Cali (Mar 2021–Nov 2022).
-- Certificates shown: Google IT Automation with Python (cybersecurity certificates deliberately left out). Languages: Spanish native, English C1 (IELTS Academic), German B1 (TELC).
+- Certificates: Google IT Automation with Python, Google Cybersecurity Professional, IBM Cybersecurity Analyst (shown under Education).
+- Training practice (Education only): vulnerability lab (Nmap, OpenVAS, DVWA/OWASP Top 10) and a Python log analyser. Languages: Spanish native, English C1 (IELTS Academic), German B1 (TELC).
 - Personal: former Colombian national-team athlete in taekwondo, basketball and athletics. Based in Valencia.
 - Redetakt facts: 2,085 Fachbegriffe, 6 published cases, 16 case templates; screenshots in ProyectoFSP\shots.
 - Absent, never invent: testimonials, client logos, user counts, metrics of impact, certifications not yet passed (SC-900, MD-102, SC-300 are planned, not earned).

@@ -56,15 +56,15 @@ window.I18N = {
 
 /* Strings built in JavaScript, all three languages. */
 window.UI = {
-  es:{ found:(n,t)=>n===t?"(¡todo descubierto!)":`(${t-n} por descubrir)`, open:"Abrir", did:"Qué hice", now:"Estudiando ahora", doneEdu:"Terminado", cert:"Certificado", prep:"Preparando", plan:"Qué va a cubrir", stack:"Herramientas", role:"Papel", when:"Cuándo",
+  es:{ found:(n,t)=>n===t?"(¡todo descubierto!)":`(${t-n} por descubrir)`, open:"Abrir", did:"Qué hice", now:"Estudiando ahora", doneEdu:"Terminado", cert:"Certificados", practice:"Prácticas durante la formación", prep:"Preparando", plan:"Qué va a cubrir", stack:"Herramientas", role:"Papel", when:"Cuándo",
        visit:"Ver la web", code:"Ver en GitHub", nowWeek:(n,t)=>`Esta semana: <b>semana ${n}</b>, ${t}.`, before:"Empieza el 2 de diciembre.", afterEnd:"Roadmap completado. Ahora, SC-900 y SC-300.",
        months:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"], cal:"DIC",
        hot:{cal:"Calendario: mi camino ahora",webs:"Tablero: webs para clientes",belt:"Cinturón negro: deporte",diploma:"Diploma: formación",rack:"Mini rack: it-lab",router:"Router: it-lab, redes",monitor:"Monitor: Redetakt",laptop:"Portátil: app FSP-Simulation",phone:"Móvil con MFA: Microsoft 365 para loro",ball:"Balón y zapatillas: deporte"} },
-  en:{ found:(n,t)=>n===t?"(all found!)":`(${t-n} left to find)`, open:"Open", did:"What I did", now:"Studying now", doneEdu:"Completed", cert:"Certificate", prep:"Preparing", plan:"What it will cover", stack:"Tools", role:"Role", when:"When",
+  en:{ found:(n,t)=>n===t?"(all found!)":`(${t-n} left to find)`, open:"Open", did:"What I did", now:"Studying now", doneEdu:"Completed", cert:"Certificates", practice:"Practice during my studies", prep:"Preparing", plan:"What it will cover", stack:"Tools", role:"Role", when:"When",
        visit:"Visit the site", code:"View on GitHub", nowWeek:(n,t)=>`This week: <b>week ${n}</b>, ${t}.`, before:"Starts on 2 December.", afterEnd:"Roadmap done. Next up, SC-900 and SC-300.",
        months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], cal:"DEC",
        hot:{cal:"Calendar: my path right now",webs:"Pinboard: client websites",belt:"Black belt: sport",diploma:"Diploma: education",rack:"Mini rack: it-lab",router:"Router: it-lab, networking",monitor:"Monitor: Redetakt",laptop:"Laptop: FSP-Simulation app",phone:"Phone with MFA: Microsoft 365 for loro",ball:"Ball and shoes: sport"} },
-  de:{ found:(n,t)=>n===t?"(alles entdeckt!)":`(noch ${t-n} zu entdecken)`, open:"Öffnen", did:"Was ich gemacht habe", now:"Studiere ich gerade", doneEdu:"Abgeschlossen", cert:"Zertifikat", prep:"In Vorbereitung", plan:"Was es abdecken wird", stack:"Werkzeuge", role:"Rolle", when:"Wann",
+  de:{ found:(n,t)=>n===t?"(alles entdeckt!)":`(noch ${t-n} zu entdecken)`, open:"Öffnen", did:"Was ich gemacht habe", now:"Studiere ich gerade", doneEdu:"Abgeschlossen", cert:"Zertifikate", practice:"Übungen während der Ausbildung", prep:"In Vorbereitung", plan:"Was es abdecken wird", stack:"Werkzeuge", role:"Rolle", when:"Wann",
        visit:"Website ansehen", code:"Auf GitHub ansehen", nowWeek:(n,t)=>`Diese Woche: <b>Woche ${n}</b>, ${t}.`, before:"Beginnt am 2. Dezember.", afterEnd:"Roadmap abgeschlossen. Als Nächstes SC-900 und SC-300.",
        months:["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sep.","Okt.","Nov.","Dez."], cal:"DEZ",
        hot:{cal:"Kalender: mein Weg gerade",webs:"Pinnwand: Kunden-Websites",belt:"Schwarzer Gürtel: Sport",diploma:"Urkunde: Ausbildung",rack:"Mini-Rack: it-lab",router:"Router: it-lab, Netzwerke",monitor:"Monitor: Redetakt",laptop:"Laptop: App FSP-Simulation",phone:"Handy mit MFA: Microsoft 365 für loro",ball:"Ball und Schuhe: Sport"} }
