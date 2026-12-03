@@ -43,6 +43,7 @@
     SLOTS.forEach((slot) => $$(`[${slot.attr}]`).forEach((el) => slot.write(el, text(el.dataset[slot.key]))));
     press(langButtons, langButtons.find((b) => b.dataset.lang === lang));
     renderers.forEach((render) => render());
+    dispatchEvent(new CustomEvent("langchange")); // theme.js relabels its button
   }
   langButtons.forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.lang)));
 
