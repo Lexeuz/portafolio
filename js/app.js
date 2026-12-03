@@ -6,7 +6,7 @@
  * Every part that shows text registers a render function; changing language reruns them all.
  */
 (() => {
-  const { $, $$, calm, esc, press, icon } = Site;
+  const { $, $$, calm, esc, press, icon, saved, session } = Site;
   const renderers = [];
 
   /* ======================= Language ======================= */
@@ -25,7 +25,7 @@
   SLOTS.forEach((slot) => $$(`[${slot.attr}]`).forEach((el) => { spanish[el.dataset[slot.key]] = slot.read(el); }));
 
   const fromUrl = new URLSearchParams(location.search).get("lang");
-  let lang = [fromUrl, localStorage.getItem("lang")].find((l) => LANGS.includes(l)) || "es";
+  let lang = [fromUrl, saved.get("lang")].find((l) => LANGS.includes(l)) || "es";
 
   /** Text for a static key in the current language (falls back to Spanish). */
   const text = (key) => (lang === "es" ? spanish[key] : I18N[lang][key] ?? spanish[key]);
@@ -38,7 +38,7 @@
 
   function setLanguage(next) {
     lang = next;
-    localStorage.setItem("lang", lang);
+    saved.set("lang", lang);
     document.documentElement.lang = lang;
     SLOTS.forEach((slot) => $$(`[${slot.attr}]`).forEach((el) => slot.write(el, text(el.dataset[slot.key]))));
     press(langButtons, langButtons.find((b) => b.dataset.lang === lang));
@@ -57,7 +57,14 @@
     menuButton.setAttribute("aria-expanded", String(open));
   }
   menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  // close on: a link chosen, a click elsewhere, Escape, or keyboard focus leaving the menu
   document.addEventListener("click", (e) => { if (!e.target.closest(".nav nav") || e.target.closest("#menu a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !menu.classList.contains("open")) return;
+    setMenu(false);
+    menuButton.focus();
+  });
+  $(".nav nav").addEventListener("focusout", (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false); });
   addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
 
   // highlight the menu link of the section in the middle of the screen
@@ -93,11 +100,11 @@
     <div class="cols">
       <div>
         <p class="summary">${esc(pick(p.summary))}</p>
-        <h4 class="sr">${p.plan ? ui().plan : ui().did}</h4>
-        <ul class="did">${pick(p.did).map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+        ${p.did ? `<h4 class="sr">${p.plan ? ui().plan : ui().did}</h4>
+        <ul class="did">${pick(p.did).map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : ""}
       </div>
       <dl>
-        <dt>${ui().role}</dt><dd>${esc(pick(p.role))}</dd>
+        ${p.role ? `<dt>${ui().role}</dt><dd>${esc(pick(p.role))}</dd>` : ""}
         ${p.stack ? `<dt>${ui().stack}</dt><dd>${esc(p.stack)}</dd>` : ""}
         ${p.note ? `<dd class="note">${esc(pick(p.note))}</dd>` : ""}
       </dl>
@@ -143,7 +150,7 @@
   const deskObjects = $$(".hot");
   const deskWrap = $(".desk-wrap");
   const tooltip = $("#desk-tip");
-  const seen = new Set(JSON.parse(sessionStorage.getItem("seen") || "[]"));
+  const seen = new Set(JSON.parse(session.get("seen") || "[]"));
 
   function updateFound() {
     deskObjects.forEach((obj) => obj.classList.toggle("seen", seen.has(obj.dataset.open)));
@@ -155,9 +162,14 @@
   function showTooltip(obj) {
     const box = obj.getBoundingClientRect();
     const frame = deskWrap.getBoundingClientRect();
-    tooltip.textContent = ui().hot[obj.dataset.label];
-    tooltip.style.left = `${box.left + box.width / 2 - frame.left}px`;
-    tooltip.style.top = `${box.top - frame.top}px`;
+    tooltip.textContent = ui().hot[obj.dataset.label]; // set first: the clamp below needs its width
+    // the desk scrolls sideways on phones, so add the scroll offset;
+    // then keep the whole tooltip inside the visible part of the desk
+    const half = tooltip.offsetWidth / 2 + 8;
+    const centre = box.left + box.width / 2 - frame.left;
+    const visible = Math.min(Math.max(centre, half), deskWrap.clientWidth - half);
+    tooltip.style.left = `${visible + deskWrap.scrollLeft}px`;
+    tooltip.style.top = `${box.top - frame.top + deskWrap.scrollTop}px`;
     tooltip.classList.add("on");
   }
   const hideTooltip = () => tooltip.classList.remove("on");
@@ -165,7 +177,7 @@
   function activate(obj) {
     const target = obj.dataset.open;
     seen.add(target);
-    sessionStorage.setItem("seen", JSON.stringify([...seen]));
+    session.set("seen", JSON.stringify([...seen]));
     updateFound();
     if (target === "camino") $("#camino").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
     else openSheet(target, obj);
@@ -196,7 +208,7 @@
       <li data-cat="${p.cat}">
         <button class="row" data-id="${p.id}">
           <span class="thumb"><img src="${p.shots[0].src}" alt="" loading="lazy"></span>
-          <span><h4>${esc(pick(p.title))}</h4><p>${esc(pick(p.short))}</p></span>
+          <span><span class="row-title">${esc(pick(p.title))}</span><span class="row-text">${esc(pick(p.short))}</span></span>
           <span class="go" aria-hidden="true">${icon("i-arrow")}</span>
         </button>
       </li>`).join("");
@@ -243,7 +255,7 @@
     }).join("");
 
     const status = $("#path-now");
-    if (current) status.innerHTML = ui().nowWeek(current.n, esc(pick(current.t)).toLowerCase());
+    if (current) status.innerHTML = ui().nowWeek(current.n, esc(pick(current.t)));
     else status.textContent = today < day(WEEKS[0].s) ? ui().before : ui().afterEnd;
   }
 
@@ -259,6 +271,7 @@
     $("#cal-month").textContent = `${ui().months[month].replace(".", "").toUpperCase()} ${year}`;
     $("#cal-grid").innerHTML = Array.from({ length: daysInMonth }, (_, i) => {
       const cell = firstWeekday + i;
+      // grid inside the drawn calendar (index.html): first cell at 104,74; 15.4 px per column, 14 px per row
       const x = 104 + (cell % 7) * 15.4;
       const y = 74 + Math.floor(cell / 7) * 14;
       const isToday = inRoadmap && i + 1 === today.getDate();

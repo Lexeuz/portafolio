@@ -10,7 +10,7 @@ window.Site = (() => {
 
   /**
    * True when motion should be skipped: the visitor asked for reduced motion,
-   * or the page runs under browser automation (screenshots must show the settled page).
+   * or the page runs under browser automation, so automated screenshots show the settled page.
    */
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.webdriver === true;
 
@@ -24,5 +24,14 @@ window.Site = (() => {
   /** Markup for an icon from the sprite in index.html. */
   const icon = (id) => `<svg class="ico" aria-hidden="true"><use href="#${id}"/></svg>`;
 
-  return { $, $$, calm, esc, press, icon };
+  /**
+   * localStorage / sessionStorage that never throw (strict privacy modes block them).
+   * Without storage the page still works; it just forgets language and progress.
+   */
+  const store = (area) => ({
+    get(key) { try { return window[area].getItem(key); } catch { return null; } },
+    set(key, value) { try { window[area].setItem(key, value); } catch { /* storage unavailable */ } },
+  });
+
+  return { $, $$, calm, esc, press, icon, saved: store("localStorage"), session: store("sessionStorage") };
 })();

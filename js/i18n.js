@@ -8,16 +8,17 @@
 window.I18N = {
   en: {
     // navigation
+    docTitle: "Alexander Adarme · Systems and Microsoft 365",
     skip: "Skip to content", home: "Alexander Adarme, home", navLabel: "Sections", menu: "Menu",
     navAbout: "About", navWork: "Projects", navPath: "Path", navContact: "Contact", langLabel: "Language",
     // hero and badge
     heroHi: "Hi, I'm",
     heroLead: "I run systems and Microsoft 365 from Valencia and I'm heading into identity and access management. Before that I built software people use every day: an AI exam simulator and a desktop app for a language school.",
     heroDesk: "Explore my desk", cv: "Download CV", cvShort: "CV as PDF",
-    badgeLabel: "Alexander's access card. Press to flip it", badgeOrg: "Access · Valencia", portraitAlt: "Portrait of Alexander Adarme",
+    badgeLabel: "Access card, press to flip it.", badgeOrg: "Access · Valencia", portraitAlt: "Portrait of Alexander Adarme",
     badgeRole: "Systems · Microsoft 365 → IAM", granted: "Access granted", permTitle: "Permissions",
     permLic: "licensing", permAccess: "access control", permNet: "Networking", permCode: "Code", permLang: "Languages",
-    permLangs: "Spanish · English C1 · German B1", permNote: "Extending to IAM in 2027", badgeHint: "drag · tap to flip",
+    permLangs: "Spanish · English&nbsp;C1 · German&nbsp;B1", permNote: "Extending to IAM in 2027", badgeHint: "drag · tap to flip",
     // about
     aboutTitle: "About me",
     about1: "I'm a computer engineer living in Valencia. I started out building websites and analysing data. Today I run Microsoft 365 for a language school in Germany, and I'm training to work in systems administration and, later, identity and access management.",
@@ -30,7 +31,7 @@ window.I18N = {
     factLang: "Languages", langEs: "Spanish", native: "native", langEn: "English", langDe: "German",
     // projects
     workTitle: "My desk", workHint: "Tap the things on my desk to see what I've built",
-    deskLabel: "Illustrated desk with projects", allTitle: "Or see them all", filterLabel: "Filter projects",
+    deskLabel: "Illustrated desk with projects", deskSwipe: "Swipe to see it all →", allTitle: "Or see them all", filterLabel: "Filter projects",
     fAll: "All", fSys: "Systems", fSoft: "Software", fWeb: "Web",
     // path
     pathTitle: "My path right now",
@@ -43,15 +44,16 @@ window.I18N = {
     toTop: "Back to top", close: "Close",
   },
   de: {
+    docTitle: "Alexander Adarme · Systeme und Microsoft 365",
     skip: "Zum Inhalt springen", home: "Alexander Adarme, Startseite", navLabel: "Bereiche", menu: "Menü",
     navAbout: "Über mich", navWork: "Projekte", navPath: "Weg", navContact: "Kontakt", langLabel: "Sprache",
     heroHi: "Hallo, ich bin",
     heroLead: "Ich betreue Systeme und Microsoft 365 von Valencia aus und bin auf dem Weg ins Identity and Access Management. Davor habe ich Software gebaut, die täglich genutzt wird: einen Prüfungssimulator mit KI und eine Desktop-App für eine Sprachschule.",
     heroDesk: "Meinen Schreibtisch ansehen", cv: "Lebenslauf herunterladen", cvShort: "Lebenslauf als PDF",
-    badgeLabel: "Zugangskarte von Alexander. Zum Umdrehen drücken", badgeOrg: "Zugang · Valencia", portraitAlt: "Porträt von Alexander Adarme",
+    badgeLabel: "Zugangskarte, zum Umdrehen drücken.", badgeOrg: "Zugang · Valencia", portraitAlt: "Porträt von Alexander Adarme",
     badgeRole: "Systeme · Microsoft 365 → IAM", granted: "Zugang erteilt", permTitle: "Berechtigungen",
     permLic: "Lizenzen", permAccess: "Zugriffssteuerung", permNet: "Netzwerke", permCode: "Code", permLang: "Sprachen",
-    permLangs: "Spanisch · Englisch C1 · Deutsch B1", permNote: "Erweiterung auf IAM 2027", badgeHint: "ziehen · tippen zum Umdrehen",
+    permLangs: "Spanisch · Englisch&nbsp;C1 · Deutsch&nbsp;B1", permNote: "Erweiterung auf IAM 2027", badgeHint: "ziehen · tippen zum Umdrehen",
     aboutTitle: "Über mich",
     about1: "Ich bin Informatikingenieur und lebe in Valencia. Angefangen habe ich mit Webseiten und Datenanalyse. Heute betreue ich Microsoft 365 für eine Sprachschule in Deutschland und bilde mich für die Systemadministration weiter, später für Identity and Access Management.",
     about2: "Ich bringe zu Ende, was ich anfange. Das habe ich in Kolumbiens Nationalteams im Taekwondo, Basketball und in der Leichtathletik gelernt, und so gehe ich an einen Server genauso heran wie an eine App.",
@@ -62,7 +64,7 @@ window.I18N = {
     factCert: "Zertifikate", certNext: "in Vorbereitung · Februar 2027",
     factLang: "Sprachen", langEs: "Spanisch", native: "Muttersprache", langEn: "Englisch", langDe: "Deutsch",
     workTitle: "Mein Schreibtisch", workHint: "Tippe auf die Dinge auf meinem Schreibtisch, um meine Arbeit zu sehen",
-    deskLabel: "Illustrierter Schreibtisch mit Projekten", allTitle: "Oder alle auf einmal", filterLabel: "Projekte filtern",
+    deskLabel: "Illustrierter Schreibtisch mit Projekten", deskSwipe: "Wischen, um alles zu sehen →", allTitle: "Oder alle auf einmal", filterLabel: "Projekte filtern",
     fAll: "Alle", fSys: "Systeme", fSoft: "Software", fWeb: "Web",
     pathTitle: "Mein Weg gerade",
     pathLead: "Dreizehn Wochen, vom 2. Dezember bis 7. März, von null zum Microsoft-365-Administrator mit der Zertifizierung MD-102. Jede Woche dokumentiere ich in meinem GitHub-Labor.",
@@ -82,7 +84,7 @@ window.UI = {
     // education sheet blocks
     now: "Estudiando ahora", doneEdu: "Terminado", cert: "Certificados", practice: "Prácticas durante la formación", prep: "Preparando",
     // roadmap
-    nowWeek: (n, title) => `Esta semana: <b>semana ${n}</b>, ${title}.`,
+    nowWeek: (n, title) => `Esta semana: <b>semana ${n}</b> · ${title}`,
     before: "Empieza el 2 de diciembre.", afterEnd: "Roadmap completado. Ahora, SC-900 y SC-300.",
     months: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
     // desk tooltips, keyed by data-label
@@ -95,7 +97,7 @@ window.UI = {
     did: "What I did", plan: "What it will cover", role: "Role", stack: "Tools",
     visit: "Visit the site", code: "View on GitHub",
     now: "Studying now", doneEdu: "Completed", cert: "Certificates", practice: "Practice during my studies", prep: "Preparing",
-    nowWeek: (n, title) => `This week: <b>week ${n}</b>, ${title}.`,
+    nowWeek: (n, title) => `This week: <b>week ${n}</b> · ${title}`,
     before: "Starts on 2 December.", afterEnd: "Roadmap done. Next up, SC-900 and SC-300.",
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     hot: { cal: "Calendar: my path right now", webs: "Pinboard: client websites", belt: "Black belt: sport",
@@ -107,7 +109,7 @@ window.UI = {
     did: "Was ich gemacht habe", plan: "Was es abdecken wird", role: "Rolle", stack: "Werkzeuge",
     visit: "Website ansehen", code: "Auf GitHub ansehen",
     now: "Studiere ich gerade", doneEdu: "Abgeschlossen", cert: "Zertifikate", practice: "Übungen während der Ausbildung", prep: "In Vorbereitung",
-    nowWeek: (n, title) => `Diese Woche: <b>Woche ${n}</b>, ${title}.`,
+    nowWeek: (n, title) => `Diese Woche: <b>Woche ${n}</b> · ${title}`,
     before: "Beginnt am 2. Dezember.", afterEnd: "Roadmap abgeschlossen. Als Nächstes SC-900 und SC-300.",
     months: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."],
     hot: { cal: "Kalender: mein Weg gerade", webs: "Pinnwand: Kunden-Websites", belt: "Schwarzer Gürtel: Sport",
