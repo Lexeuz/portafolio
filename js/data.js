@@ -94,7 +94,13 @@ window.PROJECTS=[
   blocks:[
     {h:"now", items:[{t:L("Máster Universitario en Ingeniería y Tecnología de Sistemas Software (MUITSS)","Master's in Software Systems Engineering and Technology (MUITSS)","Master in Software-Systemtechnik (MUITSS)"), m:L("Universitat Politècnica de València · desde 2026, en curso","Universitat Politècnica de València · since 2026, in progress","Universitat Politècnica de València · seit 2026, laufend")}]},
     {h:"doneEdu", items:[{t:L("Grado en Ingeniería Informática","Bachelor's in Computer Engineering","Bachelor in Informatik"), m:L("Universidad Internacional de La Rioja (UNIR) · 2021–2025","Universidad Internacional de La Rioja (UNIR) · 2021–2025","Universidad Internacional de La Rioja (UNIR) · 2021–2025")}]},
-    {h:"cert", items:[{t:L("Google IT Automation with Python","Google IT Automation with Python","Google IT Automation with Python"), m:L("Google","Google","Google")}]},
+    {h:"cert", items:[
+      {t:L("Google IT Automation with Python","Google IT Automation with Python","Google IT Automation with Python"), m:L("Google","Google","Google")},
+      {t:L("Google Cybersecurity Professional Certificate","Google Cybersecurity Professional Certificate","Google Cybersecurity Professional Certificate"), m:L("Google","Google","Google")},
+      {t:L("IBM Cybersecurity Analyst","IBM Cybersecurity Analyst","IBM Cybersecurity Analyst"), m:L("IBM","IBM","IBM")}]},
+    {h:"practice", items:[
+      {t:L("Laboratorio de vulnerabilidades","Vulnerability lab","Schwachstellenlabor"), m:L("Escaneo de redes con Nmap y OpenVAS y seguridad web sobre DVWA (OWASP Top 10)","Network scanning with Nmap and OpenVAS, and web security on DVWA (OWASP Top 10)","Netzwerkscans mit Nmap und OpenVAS, Websicherheit mit DVWA (OWASP Top 10)")},
+      {t:L("Analizador de logs en Python","Python log analyser","Log-Analysator in Python"), m:L("Revisión de registros del sistema para detectar actividad sospechosa","Reviews system logs to spot suspicious activity","Prüft Systemprotokolle auf verdächtige Aktivität")}]},
     {h:"prep", items:[{t:L("MD-102 · Microsoft 365 Endpoint Administrator","MD-102 · Microsoft 365 Endpoint Administrator","MD-102 · Microsoft 365 Endpoint Administrator"), m:L("Examen previsto en febrero de 2027","Exam planned for February 2027","Prüfung geplant im Februar 2027")},{t:L("SC-900 y SC-300","SC-900 and SC-300","SC-900 und SC-300"), m:L("Después de la MD-102, hacia la gestión de identidades","After MD-102, towards identity management","Nach der MD-102, Richtung Identitätsmanagement")}]}
   ],
   drawn:"diploma"
