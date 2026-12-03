@@ -37,21 +37,6 @@ window.PROJECTS=[
   drawn:"rack"
 },
 {
-  id:"seguridad", cat:"sys", list:true,
-  title:L("Laboratorio de seguridad","Security lab","Sicherheitslabor"),
-  short:L("Escaneo de redes, OWASP Top 10 y un analizador de logs en Python.","Network scanning, OWASP Top 10 and a log analyser in Python.","Netzwerkscans, OWASP Top 10 und ein Log-Analysator in Python."),
-  when:L("2025","2025","2025"),
-  role:L("Proyecto de formación","Training project","Lernprojekt"),
-  summary:L("Lo que practiqué durante las certificaciones de ciberseguridad de Google e IBM, en un entorno aislado.","What I practised during the Google and IBM cybersecurity certificates, in an isolated environment.","Was ich während der Cybersecurity-Zertifikate von Google und IBM geübt habe, in einer isolierten Umgebung."),
-  did:{
-    es:["Escaneo de redes y vulnerabilidades con Nmap y OpenVAS.","Ataques web sobre DVWA siguiendo el OWASP Top 10.","Un analizador de logs en Python que marca actividad sospechosa."],
-    en:["Network and vulnerability scanning with Nmap and OpenVAS.","Web attacks against DVWA following the OWASP Top 10.","A Python log analyser that flags suspicious activity."],
-    de:["Netzwerk- und Schwachstellenscans mit Nmap und OpenVAS.","Web-Angriffe auf DVWA nach den OWASP Top 10.","Ein Log-Analysator in Python, der verdächtige Aktivität markiert."]
-  },
-  stack:"Nmap · OpenVAS · DVWA · Wireshark · Python",
-  drawn:"router"
-},
-{
   id:"redetakt", cat:"soft", list:true,
   title:L("Redetakt","Redetakt","Redetakt"),
   short:L("Simulador con IA del examen de idioma médico alemán (FSP).","AI simulator of the German medical language exam (FSP).","KI-Simulator der Fachsprachprüfung (FSP) für Ärztinnen und Ärzte."),
@@ -91,7 +76,7 @@ window.PROJECTS=[
   short:L("Sitios en WordPress, desde el diseño hasta el hosting.","WordPress sites, from design to hosting.","WordPress-Seiten, vom Design bis zum Hosting."),
   when:L("2019 – hoy","2019 – now","2019 – heute"),
   role:L("Desarrollador web freelance, en trato directo con cada cliente","Freelance web developer, working directly with each client","Freiberuflicher Webentwickler, im direkten Kontakt mit jedem Kunden"),
-  summary:L("Webs responsive y multilingües que diseño, publico y mantengo, con cuidado por la velocidad y la seguridad.","Responsive, multilingual sites I design, publish and maintain, with care for speed and security.","Responsive, mehrsprachige Seiten, die ich gestalte, veröffentliche und pflege, mit Blick auf Tempo und Sicherheit."),
+  summary:L("Webs responsive y multilingües que diseño, publico y mantengo, con cuidado por la velocidad y el mantenimiento.","Responsive, multilingual sites I design, publish and maintain, with care for speed and upkeep.","Responsive, mehrsprachige Seiten, die ich gestalte, veröffentliche und pflege, mit Blick auf Tempo und Wartung."),
   did:{
     es:["Sprachschule loro: la web de la escuela de idiomas, en alemán, español e inglés.","Trec Colombia: web corporativa.","Distripolen: plataforma para presentar productos y servicios."],
     en:["Sprachschule loro: the language school's site, in German, Spanish and English.","Trec Colombia: corporate website.","Distripolen: platform to present products and services."],
@@ -105,14 +90,13 @@ window.PROJECTS=[
 {
   id:"formacion", cat:"extra",
   title:L("Formación","Education","Ausbildung"),
-  when:L("2021 – hoy","2021 – now","2021 – heute"),
-  role:L("Ingeniería informática y ciberseguridad","Computer engineering and cybersecurity","Informatik und Cybersicherheit"),
-  summary:L("Grado en Ingeniería Informática en la UNIR (2021–2025). Desde 2026, Máster en Ingeniería y Tecnología de Sistemas Software en la Universitat Politècnica de València.","Bachelor's in Computer Engineering at UNIR (2021–2025). Since 2026, Master's in Software Systems Engineering and Technology at the Universitat Politècnica de València.","Bachelor in Informatik an der UNIR (2021–2025). Seit 2026 Master in Software-Systemtechnik an der Universitat Politècnica de València."),
-  did:{
-    es:["Google Cybersecurity Professional Certificate.","IBM Cybersecurity Analyst.","Google IT Automation with Python.","En preparación: MD-102 (febrero 2027), después SC-900 y SC-300."],
-    en:["Google Cybersecurity Professional Certificate.","IBM Cybersecurity Analyst.","Google IT Automation with Python.","In progress: MD-102 (February 2027), then SC-900 and SC-300."],
-    de:["Google Cybersecurity Professional Certificate.","IBM Cybersecurity Analyst.","Google IT Automation with Python.","In Vorbereitung: MD-102 (Februar 2027), danach SC-900 und SC-300."]
-  },
+  when:L("Lo que estudio ahora y lo que ya terminé","What I'm studying now and what I've completed","Was ich gerade studiere und was ich abgeschlossen habe"),
+  blocks:[
+    {h:"now", items:[{t:L("Máster Universitario en Ingeniería y Tecnología de Sistemas Software (MUITSS)","Master's in Software Systems Engineering and Technology (MUITSS)","Master in Software-Systemtechnik (MUITSS)"), m:L("Universitat Politècnica de València · desde 2026, en curso","Universitat Politècnica de València · since 2026, in progress","Universitat Politècnica de València · seit 2026, laufend")}]},
+    {h:"doneEdu", items:[{t:L("Grado en Ingeniería Informática","Bachelor's in Computer Engineering","Bachelor in Informatik"), m:L("Universidad Internacional de La Rioja (UNIR) · 2021–2025","Universidad Internacional de La Rioja (UNIR) · 2021–2025","Universidad Internacional de La Rioja (UNIR) · 2021–2025")}]},
+    {h:"cert", items:[{t:L("Google IT Automation with Python","Google IT Automation with Python","Google IT Automation with Python"), m:L("Google","Google","Google")}]},
+    {h:"prep", items:[{t:L("MD-102 · Microsoft 365 Endpoint Administrator","MD-102 · Microsoft 365 Endpoint Administrator","MD-102 · Microsoft 365 Endpoint Administrator"), m:L("Examen previsto en febrero de 2027","Exam planned for February 2027","Prüfung geplant im Februar 2027")},{t:L("SC-900 y SC-300","SC-900 and SC-300","SC-900 und SC-300"), m:L("Después de la MD-102, hacia la gestión de identidades","After MD-102, towards identity management","Nach der MD-102, Richtung Identitätsmanagement")}]}
+  ],
   drawn:"diploma"
 },
 {

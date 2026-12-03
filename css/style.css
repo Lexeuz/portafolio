@@ -284,3 +284,14 @@ h2{font-size:clamp(36px,4.6vw,64px);font-weight:800}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .intro{display:none}
 }
+
+/* education sheet: one block per stage */
+.sheet .blocks{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sheet .blk{padding:22px 24px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.sheet .blk h4{margin:0 0 12px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.sheet .blk p{display:grid;gap:2px;margin:0 0 12px}.sheet .blk p:last-child{margin-bottom:0}
+.sheet .blk b{font-size:17px;line-height:1.35}
+.sheet .blk span{font-size:14.5px;color:var(--ink-3)}
+.sheet .blk-now{grid-column:1/-1;background:var(--ink);color:#fff;box-shadow:none}
+.sheet .blk-now h4{color:var(--orange)}.sheet .blk-now b{font-size:21px}.sheet .blk-now span{color:#c9d0d7}
+@media (max-width:560px){.sheet .blocks{grid-template-columns:1fr}}

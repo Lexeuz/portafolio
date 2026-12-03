@@ -50,6 +50,11 @@ function fillSheet(p){
   const shots=(p.shots||[]).map(s=>`<figure><img src="${s.src}" alt="${esc(tx(s.cap))}" loading="lazy"><figcaption>${esc(tx(s.cap))}</figcaption></figure>`).join("");
   const did=p.did?`<h4 class="sr">${p.plan?u.plan:u.did}</h4><ul class="did">${p.did[lang].map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`:"";
   const links=(p.links||[]).map(l=>`<a href="${l.href}" target="_blank" rel="noopener" class="${p.links.length>1?"ghost":""}">${esc(l.label||(l.kind==="code"?u.code:u.visit))}${ext}</a>`).join("");
+  if(p.blocks){
+    body.innerHTML=`<h3 id="sheet-title">${esc(tx(p.title))}</h3><p class="meta">${esc(tx(p.when))}</p>
+    <div class="blocks">${p.blocks.map(b=>`<section class="blk blk-${b.h}"><h4>${u[b.h]}</h4>${b.items.map(i=>`<p><b>${esc(tx(i.t))}</b><span>${esc(tx(i.m))}</span></p>`).join("")}</section>`).join("")}</div>`;
+    return;
+  }
   body.innerHTML=`
     <h3 id="sheet-title">${esc(tx(p.title))}</h3>
     <p class="meta">${esc(tx(p.when))}</p>
