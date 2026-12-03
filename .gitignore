@@ -2,3 +2,6 @@
 *.bat
 Thumbs.db
 desktop.ini
+# working notes kept on this machine only
+PRODUCT.md
+DESIGN.md

@@ -6,8 +6,8 @@
  */
 (() => {
   const { $, $$, calm, session } = Site;
-  const INTRO_MS = 1700;  // how long the opening mark stays
-  const FADE_MS = 700;    // matches the .6s opacity transition on .intro, plus a margin
+  const INTRO_MS = 1700; // how long the opening mark stays
+  const FADE_MS = 700; // matches the .6s opacity transition on .intro, plus a margin
 
   /* ---------- opening mark ---------- */
   const intro = $("#intro");
@@ -45,13 +45,24 @@
   const objects = $$(".hot", desk);
   desk.classList.add("pre");
 
-  const watcher = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    watcher.disconnect();
-    objects.forEach((obj, i) => { obj.style.transitionDelay = `${i * STAGGER}ms`; });
-    requestAnimationFrame(() => requestAnimationFrame(() => desk.classList.remove("pre")));
-    // clear the delays afterwards so hover feedback is instant
-    setTimeout(() => objects.forEach((obj) => { obj.style.transitionDelay = ""; }), objects.length * STAGGER + 700);
-  }, { threshold: 0.25 });
+  const watcher = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      watcher.disconnect();
+      objects.forEach((obj, i) => {
+        obj.style.transitionDelay = `${i * STAGGER}ms`;
+      });
+      requestAnimationFrame(() => requestAnimationFrame(() => desk.classList.remove("pre")));
+      // clear the delays afterwards so hover feedback is instant
+      setTimeout(
+        () =>
+          objects.forEach((obj) => {
+            obj.style.transitionDelay = "";
+          }),
+        objects.length * STAGGER + 700,
+      );
+    },
+    { threshold: 0.25 },
+  );
   watcher.observe(desk);
 })();
