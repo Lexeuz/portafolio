@@ -1,10 +1,22 @@
-/* Projects, extras and roadmap. Every text field: { es, en, de }. */
+/**
+ * Site content: projects (desk objects, list rows and sheets) and the roadmap weeks.
+ *
+ * Every visible text is L(es, en, de). A project has:
+ *   id, cat          id used by the desk (data-open) and the URL hash; cat = sys | soft | web | extra
+ *                    ("extra" entries open from the desk only and are not listed as projects)
+ *   title, short     sheet heading and one-line description in the list
+ *   when, role       period and Alexander's part in it
+ *   summary, did     paragraph plus bullet list ({ es: [], en: [], de: [] }); plan: true when the list is still a plan
+ *   stack, note      tools (plain text) and an optional footnote
+ *   shots, links     images ({ src, cap }; the first one is the list thumbnail) and outbound links ({ href, kind, label? })
+ *   blocks           instead of summary/did: labelled groups of items, used by the education sheet
+ */
 (function(){
 const L=(es,en,de)=>({es,en,de});
 
 window.PROJECTS=[
 {
-  id:"m365", cat:"sys", list:true,
+  id:"m365", cat:"sys",
   title:L("Microsoft 365 para Sprachschule loro","Microsoft 365 for Sprachschule loro","Microsoft 365 für die Sprachschule loro"),
   short:L("Tenant, correo y accesos de una escuela de idiomas, montados desde cero.","Tenant, mail and access for a language school, set up from scratch.","Tenant, E-Mail und Zugänge einer Sprachschule, von Grund auf eingerichtet."),
   when:L("Noviembre 2026 – hoy","November 2026 – now","November 2026 – heute"),
@@ -16,10 +28,10 @@ window.PROJECTS=[
     de:["Tenant, Domain, Lizenzen und geteilte Postfächer.","Migration von E-Mail und Kalender von Gmail zu Exchange Online ohne Datenverlust.","SPF, DKIM und DMARC; MFA und Zugriffssteuerung in Entra ID, DSGVO-konform.","Ein KI-Assistent (Claude), angebunden an Microsoft 365 mit eingeschränktem Zugriff in Entra ID."]
   },
   stack:"Microsoft 365 · Exchange Online · Entra ID · DNS · MFA",
-  drawn:"shield"
+  shots:[{src:"assets/img/m365-diagram.svg",cap:L("Lo que monté, en un esquema (sin datos del tenant)","What I set up, as a diagram (no tenant data)","Was ich eingerichtet habe, als Schema (ohne Tenant-Daten)")}]
 },
 {
-  id:"itlab", cat:"sys", list:true,
+  id:"itlab", cat:"sys",
   title:L("it-lab","it-lab","it-lab"),
   short:L("Mi laboratorio de sistemas, documentado semana a semana en GitHub.","My systems lab, documented week by week on GitHub.","Mein Systemlabor, Woche für Woche auf GitHub dokumentiert."),
   when:L("Diciembre 2026 – en curso","December 2026 – ongoing","Dezember 2026 – laufend"),
@@ -32,12 +44,12 @@ window.PROJECTS=[
   },
   plan:true,
   stack:"VirtualBox · Windows Server · AD · Intune · GLPI · PowerShell · Git",
+  shots:[{src:"assets/img/itlab-github.jpg",cap:L("El README de it-lab en GitHub","The it-lab README on GitHub","Das README von it-lab auf GitHub")}],
   links:[{href:"https://github.com/Lexeuz/it-lab",kind:"code"}],
-  note:L("En construcción: avanza con el roadmap.","Work in progress: it grows with the roadmap.","Im Aufbau: wächst mit der Roadmap."),
-  drawn:"rack"
+  note:L("En construcción: avanza con el roadmap.","Work in progress: it grows with the roadmap.","Im Aufbau: wächst mit der Roadmap.")
 },
 {
-  id:"redetakt", cat:"soft", list:true,
+  id:"redetakt", cat:"soft",
   title:L("Redetakt","Redetakt","Redetakt"),
   short:L("Simulador con IA del examen de idioma médico alemán (FSP).","AI simulator of the German medical language exam (FSP).","KI-Simulator der Fachsprachprüfung (FSP) für Ärztinnen und Ärzte."),
   when:L("2026","2026","2026"),
@@ -51,11 +63,10 @@ window.PROJECTS=[
   stack:"Next.js 16 · React 19 · TypeScript · Tailwind 4 · PostgreSQL + Drizzle · Anthropic API · Azure Speech · Vitest · GitHub Actions",
   shots:[{src:"assets/img/redetakt-landing.jpg",cap:L("Página pública de Redetakt","Redetakt's public page","Öffentliche Seite von Redetakt")}],
   links:[{href:"https://proyectofsp-production.up.railway.app/es",kind:"visit"}],
-  note:L("En beta. No es un examen oficial: las puntuaciones orientan, no califican.","In beta. Not an official exam: scores guide, they do not grade.","Beta. Keine offizielle Prüfung: Die Punkte dienen der Orientierung, nicht der Bewertung."),
-  thumb:"assets/img/redetakt-landing.jpg"
+  note:L("En beta. No es un examen oficial: las puntuaciones orientan, no califican.","In beta. Not an official exam: scores guide, they do not grade.","Beta. Keine offizielle Prüfung: Die Punkte dienen der Orientierung, nicht der Bewertung.")
 },
 {
-  id:"loroapp", cat:"soft", list:true,
+  id:"loroapp", cat:"soft",
   title:L("FSP-Simulation para la escuela loro","FSP-Simulation for the loro school","FSP-Simulation für die Sprachschule loro"),
   short:L("App de escritorio con la que Lea dirige y corrige sus simulaciones.","Desktop app Lea uses to run and grade her exam simulations.","Desktop-App, mit der Lea ihre Simulationen durchführt und korrigiert."),
   when:L("Noviembre 2026 · versiones 1.3 a 4.0","November 2026 · versions 1.3 to 4.0","November 2026 · Versionen 1.3 bis 4.0"),
@@ -67,11 +78,10 @@ window.PROJECTS=[
     de:["Kunden, Termine, Kalender und das Erstgespräch mit jeder Person.","Live-Simulation mit Uhren je Teil und Korrekturbogen als PDF.","Fallbibliothek mit geprüftem JSON-Import und Statistik je Person.","Signierte Updates per Klick, damit Lea nie neu installieren muss."]
   },
   stack:"Electron · TypeScript · Vite · Zustand · PDF/DOCX export",
-  shots:[{src:"assets/img/loro-app-erstgespraech.jpg",cap:L("Primera conversación con una alumna (datos de ejemplo)","First meeting with a student (sample data)","Erstgespräch mit einer Kundin (Beispieldaten)")},{src:"assets/img/loro-app-vorlage.jpg",cap:L("Una plantilla de caso abierta","An open case template","Eine geöffnete Fallvorlage")}],
-  thumb:"assets/img/loro-app-erstgespraech.jpg"
+  shots:[{src:"assets/img/loro-app-erstgespraech.jpg",cap:L("Primera conversación con una alumna (datos de ejemplo)","First meeting with a student (sample data)","Erstgespräch mit einer Kundin (Beispieldaten)")},{src:"assets/img/loro-app-vorlage.jpg",cap:L("Una plantilla de caso abierta","An open case template","Eine geöffnete Fallvorlage")}]
 },
 {
-  id:"webs", cat:"web", list:true,
+  id:"webs", cat:"web",
   title:L("Webs para clientes","Client websites","Websites für Kunden"),
   short:L("Sitios en WordPress, desde el diseño hasta el hosting.","WordPress sites, from design to hosting.","WordPress-Seiten, vom Design bis zum Hosting."),
   when:L("2019 – hoy","2019 – now","2019 – heute"),
@@ -84,8 +94,7 @@ window.PROJECTS=[
   },
   stack:"WordPress · HTML · CSS · JavaScript · Hostinger",
   shots:[{src:"assets/img/web-loro.jpg",cap:L("sprachschule-loro.com","sprachschule-loro.com","sprachschule-loro.com")},{src:"assets/img/web-trec.jpg",cap:L("treccolombia.com.co","treccolombia.com.co","treccolombia.com.co")},{src:"assets/img/web-distripolen.jpg",cap:L("distripolen.com.co","distripolen.com.co","distripolen.com.co")}],
-  links:[{href:"https://sprachschule-loro.com/",kind:"visit",label:"sprachschule-loro.com"},{href:"https://www.treccolombia.com.co/",kind:"visit",label:"treccolombia.com.co"},{href:"https://distripolen.com.co/",kind:"visit",label:"distripolen.com.co"}],
-  thumb:"assets/img/web-loro.jpg"
+  links:[{href:"https://sprachschule-loro.com/",kind:"visit",label:"sprachschule-loro.com"},{href:"https://www.treccolombia.com.co/",kind:"visit",label:"treccolombia.com.co"},{href:"https://distripolen.com.co/",kind:"visit",label:"distripolen.com.co"}]
 },
 {
   id:"formacion", cat:"extra",
@@ -102,16 +111,14 @@ window.PROJECTS=[
       {t:L("Laboratorio de vulnerabilidades","Vulnerability lab","Schwachstellenlabor"), m:L("Escaneo de redes con Nmap y OpenVAS y seguridad web sobre DVWA (OWASP Top 10)","Network scanning with Nmap and OpenVAS, and web security on DVWA (OWASP Top 10)","Netzwerkscans mit Nmap und OpenVAS, Websicherheit mit DVWA (OWASP Top 10)")},
       {t:L("Analizador de logs en Python","Python log analyser","Log-Analysator in Python"), m:L("Revisión de registros del sistema para detectar actividad sospechosa","Reviews system logs to spot suspicious activity","Prüft Systemprotokolle auf verdächtige Aktivität")}]},
     {h:"prep", items:[{t:L("MD-102 · Microsoft 365 Endpoint Administrator","MD-102 · Microsoft 365 Endpoint Administrator","MD-102 · Microsoft 365 Endpoint Administrator"), m:L("Examen previsto en febrero de 2027","Exam planned for February 2027","Prüfung geplant im Februar 2027")},{t:L("SC-900 y SC-300","SC-900 and SC-300","SC-900 und SC-300"), m:L("Después de la MD-102, hacia la gestión de identidades","After MD-102, towards identity management","Nach der MD-102, Richtung Identitätsmanagement")}]}
-  ],
-  drawn:"diploma"
+  ]
 },
 {
   id:"deporte", cat:"extra",
   title:L("Deporte","Sport","Sport"),
   when:L("Colombia","Colombia","Kolumbien"),
   role:L("Seleccionado nacional de Colombia","Colombian national team athlete","Kolumbianischer Nationalkader"),
-  summary:L("Competí con la selección de Colombia en taekwondo, baloncesto y atletismo. De ahí me queda la constancia: entrenar cuando nadie mira, medir el progreso y llegar preparado al día del examen.","I competed for Colombia's national teams in taekwondo, basketball and athletics. What stayed with me is consistency: training when nobody is watching, tracking progress and arriving ready on exam day.","Ich bin für Kolumbiens Nationalteams im Taekwondo, Basketball und in der Leichtathletik angetreten. Geblieben ist die Beständigkeit: trainieren, wenn niemand zusieht, Fortschritt messen und am Prüfungstag bereit sein."),
-  drawn:"belt"
+  summary:L("Competí con la selección de Colombia en taekwondo, baloncesto y atletismo. De ahí me queda la constancia: entrenar cuando nadie mira, medir el progreso y llegar preparado al día del examen.","I competed for Colombia's national teams in taekwondo, basketball and athletics. What stayed with me is consistency: training when nobody is watching, tracking progress and arriving ready on exam day.","Ich bin für Kolumbiens Nationalteams im Taekwondo, Basketball und in der Leichtathletik angetreten. Geblieben ist die Beständigkeit: trainieren, wenn niemand zusieht, Fortschritt messen und am Prüfungstag bereit sein.")
 }
 ];
 

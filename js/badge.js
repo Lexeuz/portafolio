@@ -1,70 +1,101 @@
-/* Access badge on a lanyard: drops in, swings, can be dragged, flips on tap. */
-(function(){
-const rig=document.getElementById("rig"), badge=document.getElementById("badge"), zone=document.getElementById("lanyard");
-if(!rig||!badge) return;
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches||navigator.webdriver===true;
+/**
+ * The access badge on its lanyard.
+ * It drops in after the intro, swings like a pendulum, can be dragged sideways,
+ * and flips on tap, click or Enter/Space. With reduced motion it only flips.
+ */
+(() => {
+  const { $, calm } = Site;
+  const rig = $("#rig");
+  const badge = $("#badge");
+  const zone = $("#lanyard");
+  if (!rig || !badge) return;
 
-let angle=0, vel=0, drop=reduce?0:-520, dropVel=0, dragging=false, moved=false, startX=0, startY=0, last=performance.now(), raf=0;
-const K=26, DAMP=2.2, MAX=0.9;
+  // pendulum tuning
+  const STIFFNESS = 26;   // pull back to vertical
+  const DAMPING = 2.2;    // how fast the swing dies out
+  const MAX_ANGLE = 0.9;  // radians the badge can be dragged to
+  const DRAG_START = 6;   // pixels before a press counts as a drag
 
-function pivot(){const r=rig.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top}}
-function render(){rig.style.transform=`translateY(${drop}px) rotate(${angle}rad)`}
+  const state = { angle: 0, speed: 0, drop: calm ? 0 : -520, dropSpeed: 0, dragging: false, moved: false, startX: 0, startY: 0 };
+  let frame = 0;
+  let last = 0;
 
-function tick(now){
-  const dt=Math.min(.032,(now-last)/1000); last=now;
-  if(!dragging){
-    vel+=(-K*Math.sin(angle)-DAMP*vel)*dt; angle+=vel*dt;
+  const render = () => { rig.style.transform = `translateY(${state.drop}px) rotate(${state.angle}rad)`; };
+  const settled = () => !state.dragging && Math.abs(state.angle) < 5e-4 && Math.abs(state.speed) < 5e-4 && state.drop === 0;
+
+  /** One physics step: swing back toward vertical, and finish the drop-in spring. */
+  function step(now) {
+    const dt = Math.min(0.032, (now - last) / 1000);
+    last = now;
+    if (!state.dragging) {
+      state.speed += (-STIFFNESS * Math.sin(state.angle) - DAMPING * state.speed) * dt;
+      state.angle += state.speed * dt;
+    }
+    if (state.drop !== 0) {
+      state.dropSpeed += (-90 * state.drop - 9 * state.dropSpeed) * dt;
+      state.drop += state.dropSpeed * dt;
+      if (Math.abs(state.drop) < 0.3 && Math.abs(state.dropSpeed) < 0.3) state.drop = 0;
+    }
+    render();
+    frame = settled() ? 0 : requestAnimationFrame(step);
   }
-  if(drop<0||dropVel!==0){
-    dropVel+=(-90*drop-9*dropVel)*dt; drop+=dropVel*dt;
-    if(Math.abs(drop)<.3&&Math.abs(dropVel)<.3){drop=0;dropVel=0}
+
+  /** Start the loop if it is not already running. */
+  function wake() {
+    if (frame) return;
+    last = performance.now();
+    frame = requestAnimationFrame(step);
   }
-  render();
-  if(dragging||Math.abs(angle)>.0005||Math.abs(vel)>.0005||drop!==0||dropVel!==0) raf=requestAnimationFrame(tick); else raf=0;
-}
-function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
 
-if(!reduce){
-  const start=()=>{setTimeout(()=>{vel=.9;kick()},120)};
-  if(document.documentElement.classList.contains("intro-done")) start(); else addEventListener("introdone",start,{once:true});
-  render();
-}
+  function flip() {
+    const back = badge.getAttribute("aria-pressed") !== "true";
+    badge.setAttribute("aria-pressed", String(back));
+    if (!calm) { state.speed += back ? 0.35 : -0.35; wake(); }
+  }
 
-badge.addEventListener("pointerdown",e=>{
-  if(e.button!==0) return;
-  dragging=true; moved=false; startX=e.clientX; startY=e.clientY;
-  badge.setPointerCapture(e.pointerId);
-});
-badge.addEventListener("pointermove",e=>{
-  if(!dragging) return;
-  if(Math.hypot(e.clientX-startX,e.clientY-startY)>6) moved=true;
-  if(!moved||reduce) return;
-  const p=pivot(), prev=angle;
-  const a=Math.atan2(p.x-e.clientX,e.clientY-p.y);
-  angle=Math.max(-MAX,Math.min(MAX,a));
-  vel=(angle-prev)*40; kick();
-});
-function end(e){
-  if(!dragging) return; dragging=false;
-  if(!moved){flip()} else kick();
-}
-badge.addEventListener("pointerup",end);
-badge.addEventListener("pointercancel",()=>{dragging=false;kick()});
-badge.addEventListener("click",e=>{if(e.detail===0) flip()}); /* keyboard Enter/Space */
-function flip(){
-  const on=badge.getAttribute("aria-pressed")!=="true";
-  badge.setAttribute("aria-pressed",String(on));
-  if(!reduce){vel+=on?.35:-.35;kick()}
-}
+  // drop in once the intro has finished
+  if (!calm) {
+    render();
+    const start = () => setTimeout(() => { state.speed = 0.9; wake(); }, 120);
+    if (document.documentElement.classList.contains("intro-done")) start();
+    else addEventListener("introdone", start, { once: true });
+  }
 
-/* a gentle nudge when the pointer brushes past */
-if(!reduce&&matchMedia("(hover:hover)").matches){
-  let lx=null;
-  zone.addEventListener("pointermove",e=>{
-    if(dragging) return;
-    if(lx!==null){const dx=e.clientX-lx; if(Math.abs(dx)>2){vel+=dx*.0016;kick()}}
-    lx=e.clientX;
+  badge.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    Object.assign(state, { dragging: true, moved: false, startX: e.clientX, startY: e.clientY });
+    badge.setPointerCapture(e.pointerId);
   });
-  zone.addEventListener("pointerleave",()=>lx=null);
-}
+
+  badge.addEventListener("pointermove", (e) => {
+    if (!state.dragging) return;
+    if (Math.hypot(e.clientX - state.startX, e.clientY - state.startY) > DRAG_START) state.moved = true;
+    if (!state.moved || calm) return;
+    const pivot = zone.getBoundingClientRect();
+    const target = Math.atan2(pivot.left + pivot.width / 2 - e.clientX, e.clientY - pivot.top);
+    const previous = state.angle;
+    state.angle = Math.max(-MAX_ANGLE, Math.min(MAX_ANGLE, target));
+    state.speed = (state.angle - previous) * 40;
+    wake();
+  });
+
+  badge.addEventListener("pointerup", () => {
+    if (!state.dragging) return;
+    state.dragging = false;
+    if (state.moved) wake(); else flip();
+  });
+  badge.addEventListener("pointercancel", () => { state.dragging = false; wake(); });
+  // keyboard activation fires a click with detail 0; pointer taps are handled above
+  badge.addEventListener("click", (e) => { if (e.detail === 0) flip(); });
+
+  // a light nudge when a mouse brushes past the badge
+  if (!calm && matchMedia("(hover: hover)").matches) {
+    let lastX = null;
+    zone.addEventListener("pointermove", (e) => {
+      if (state.dragging) return;
+      if (lastX !== null && Math.abs(e.clientX - lastX) > 2) { state.speed += (e.clientX - lastX) * 0.0016; wake(); }
+      lastX = e.clientX;
+    });
+    zone.addEventListener("pointerleave", () => { lastX = null; });
+  }
 })();
