@@ -334,6 +334,18 @@
                 "Universidad Internacional de La Rioja (UNIR) · 2021–2025",
               ),
             },
+            {
+              t: L(
+                "Diplomado en Analítica de Datos en la Gestión Empresarial",
+                "Diploma in Data Analytics for Business Management",
+                "Diplomkurs in Datenanalyse für das Unternehmensmanagement",
+              ),
+              m: L(
+                "UNIR · agosto–octubre de 2024 · 160 horas: estadística con R, Power BI, minería de datos con Weka y business intelligence",
+                "UNIR · August–October 2024 · 160 hours: statistics with R, Power BI, data mining with Weka and business intelligence",
+                "UNIR · August–Oktober 2024 · 160 Stunden: Statistik mit R, Power BI, Data Mining mit Weka und Business Intelligence",
+              ),
+            },
           ],
         },
         {
