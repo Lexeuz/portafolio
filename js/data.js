@@ -387,22 +387,14 @@
           items: [
             {
               t: L(
-                "MD-102 · Microsoft 365 Endpoint Administrator",
-                "MD-102 · Microsoft 365 Endpoint Administrator",
-                "MD-102 · Microsoft 365 Endpoint Administrator",
+                "SC-300 · Microsoft Identity and Access Administrator",
+                "SC-300 · Microsoft Identity and Access Administrator",
+                "SC-300 · Microsoft Identity and Access Administrator",
               ),
               m: L(
-                "Examen previsto en febrero de 2027",
-                "Exam planned for February 2027",
-                "Prüfung geplant im Februar 2027",
-              ),
-            },
-            {
-              t: L("SC-900 y SC-300", "SC-900 and SC-300", "SC-900 und SC-300"),
-              m: L(
-                "Después de la MD-102, hacia la gestión de identidades",
-                "After MD-102, towards identity management",
-                "Nach der MD-102, Richtung Identitätsmanagement",
+                "Examen previsto el 12 de marzo de 2027",
+                "Exam planned for 12 March 2027",
+                "Prüfung geplant am 12. März 2027",
               ),
             },
           ],
@@ -423,83 +415,135 @@
     },
   ];
 
-  /* Roadmap: 2 Dec 2026 to 7 Mar 2027. */
+  /* Roadmap: 2 Dec 2026 to 21 Mar 2027. SC-300 exam on 12 Mar 2027. */
   window.WEEKS = [
-    { n: 0, s: "2026-12-02", e: "2026-12-06", t: L("Preparación", "Preparation", "Vorbereitung") },
+    {
+      n: 0,
+      s: "2026-12-02",
+      e: "2026-12-06",
+      t: L("Preparación", "Preparation", "Vorbereitung"),
+    },
     {
       n: 1,
       s: "2026-12-07",
       e: "2026-12-13",
       t: L("Hardware y Windows cliente", "Hardware and Windows client", "Hardware und Windows-Client"),
     },
-    { n: 2, s: "2026-12-14", e: "2026-12-20", t: L("Redes desde cero", "Networking from zero", "Netzwerke von null") },
+    {
+      n: 2,
+      s: "2026-12-14",
+      e: "2026-12-20",
+      t: L(
+        "Redes, DNS, HTTP y certificados",
+        "Networking, DNS, HTTP and certificates",
+        "Netzwerke, DNS, HTTP und Zertifikate",
+      ),
+    },
     {
       n: 3,
       s: "2026-12-21",
       e: "2026-12-27",
-      t: L(
-        "Windows Server y Active Directory",
-        "Windows Server and Active Directory",
-        "Windows Server und Active Directory",
-      ),
+      t: L("Active Directory y GPO", "Active Directory and GPO", "Active Directory und GPO"),
     },
     {
       n: 4,
       s: "2026-12-28",
       e: "2027-01-03",
-      t: L("Soporte, tickets y Linux", "Support, tickets and Linux", "Support, Tickets und Linux"),
+      t: L("LDAP y Kerberos", "LDAP and Kerberos", "LDAP und Kerberos"),
     },
     {
       n: 5,
       s: "2027-01-04",
       e: "2027-01-10",
-      t: L("Tenant de Microsoft 365", "Microsoft 365 tenant", "Microsoft-365-Tenant"),
+      t: L(
+        "Linux, Docker y Python para identidad",
+        "Linux, Docker and Python for identity",
+        "Linux, Docker und Python für Identität",
+      ),
     },
     {
       n: 6,
       s: "2027-01-11",
       e: "2027-01-17",
-      t: L("Entra ID y acceso condicional", "Entra ID and conditional access", "Entra ID und bedingter Zugriff"),
+      t: L(
+        "Microsoft 365 y Entra ID: identidades",
+        "Microsoft 365 and Entra ID: identities",
+        "Microsoft 365 und Entra ID: Identitäten",
+      ),
     },
     {
       n: 7,
       s: "2027-01-18",
       e: "2027-01-24",
-      t: L("Exchange Online y correo", "Exchange Online and mail", "Exchange Online und E-Mail"),
+      t: L(
+        "Autenticación y acceso condicional",
+        "Authentication and conditional access",
+        "Authentifizierung und bedingter Zugriff",
+      ),
     },
     {
       n: 8,
       s: "2027-01-25",
       e: "2027-01-31",
-      t: L("SharePoint, OneDrive y Teams", "SharePoint, OneDrive and Teams", "SharePoint, OneDrive und Teams"),
+      t: L(
+        "Correo, dispositivos y altas y bajas",
+        "Mail, devices and joiners and leavers",
+        "E-Mail, Geräte sowie Ein- und Austritte",
+      ),
     },
     {
       n: 9,
       s: "2027-02-01",
       e: "2027-02-07",
       t: L(
-        "Intune: inscripción y configuración",
-        "Intune: enrolment and configuration",
-        "Intune: Registrierung und Konfiguration",
+        "OAuth 2.0 y OpenID Connect (1/2)",
+        "OAuth 2.0 and OpenID Connect (1/2)",
+        "OAuth 2.0 und OpenID Connect (1/2)",
       ),
     },
     {
       n: 10,
       s: "2027-02-08",
       e: "2027-02-14",
-      t: L("Intune: aplicaciones y protección", "Intune: apps and protection", "Intune: Apps und Schutz"),
+      t: L(
+        "OAuth 2.0 y OpenID Connect (2/2)",
+        "OAuth 2.0 and OpenID Connect (2/2)",
+        "OAuth 2.0 und OpenID Connect (2/2)",
+      ),
     },
     {
       n: 11,
       s: "2027-02-15",
       e: "2027-02-21",
-      t: L("PowerShell, Graph y simulacro", "PowerShell, Graph and mock exam", "PowerShell, Graph und Probeprüfung"),
+      t: L("Keycloak, SAML y federación", "Keycloak, SAML and federation", "Keycloak, SAML und Föderation"),
     },
-    { n: 12, s: "2027-02-22", e: "2027-02-28", t: L("Examen MD-102", "MD-102 exam", "Prüfung MD-102"), exam: true },
+    {
+      n: 12,
+      s: "2027-02-22",
+      e: "2027-02-28",
+      t: L("SCIM y gobierno de identidades", "SCIM and identity governance", "SCIM und Identity Governance"),
+    },
     {
       n: 13,
       s: "2027-03-01",
       e: "2027-03-07",
+      t: L(
+        "Acceso privilegiado y identidades de carga de trabajo",
+        "Privileged access and workload identities",
+        "Privilegierter Zugriff und Workload-Identitäten",
+      ),
+    },
+    {
+      n: 14,
+      s: "2027-03-08",
+      e: "2027-03-14",
+      t: L("Examen SC-300", "SC-300 exam", "Prüfung SC-300"),
+      exam: true,
+    },
+    {
+      n: 15,
+      s: "2027-03-15",
+      e: "2027-03-21",
       t: L("Portafolio y candidaturas", "Portfolio and applications", "Portfolio und Bewerbungen"),
     },
   ];

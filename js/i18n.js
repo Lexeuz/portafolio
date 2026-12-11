@@ -57,7 +57,7 @@ window.I18N = {
     exp2m: "Mentor 360 and own projects · 2019–",
     exp3: "Junior data analyst",
     factCert: "Certificates",
-    certNext: "in preparation · February 2027",
+    certNext: "in preparation · exam on 12 March 2027",
     factLang: "Languages",
     langEs: "Spanish",
     native: "native",
@@ -77,10 +77,10 @@ window.I18N = {
     // path
     pathTitle: "My path right now",
     pathLead:
-      "Thirteen weeks, from 2 December to 7 March, to go from zero to Microsoft 365 administrator with the MD-102 certification. I log every week in my GitHub lab.",
+      "Fifteen weeks, from 2 December to 21 March, to go from zero to identity: Active Directory, Entra ID, OAuth, SAML and SCIM, with the SC-300 exam on 12 March. I log every week in my GitHub lab.",
     afterTitle: "Next",
-    after0: "Microsoft Security, Compliance and Identity Fundamentals",
-    after1: "Microsoft Identity and Access Administrator",
+    after0t: "First job",
+    after0: "Junior IAM engineer or consultant, or Microsoft 365 and Entra ID administrator",
     after2: "PIM, access reviews and entitlement management in a real job",
     // contact
     contactTitle: "Let's talk",
@@ -137,7 +137,7 @@ window.I18N = {
     exp2m: "Mentor 360 und eigene Projekte · 2019–",
     exp3: "Junior-Datenanalyst",
     factCert: "Zertifikate",
-    certNext: "in Vorbereitung · Februar 2027",
+    certNext: "in Vorbereitung · Prüfung am 12. März 2027",
     factLang: "Sprachen",
     langEs: "Spanisch",
     native: "Muttersprache",
@@ -155,10 +155,10 @@ window.I18N = {
     fWeb: "Web",
     pathTitle: "Mein Weg gerade",
     pathLead:
-      "Dreizehn Wochen, vom 2. Dezember bis 7. März, von null zum Microsoft-365-Administrator mit der Zertifizierung MD-102. Jede Woche dokumentiere ich in meinem GitHub-Labor.",
+      "Fünfzehn Wochen, vom 2. Dezember bis 21. März, von null zur Identität: Active Directory, Entra ID, OAuth, SAML und SCIM, mit der Prüfung SC-300 am 12. März. Jede Woche dokumentiere ich in meinem GitHub-Labor.",
     afterTitle: "Danach",
-    after0: "Microsoft Security, Compliance and Identity Fundamentals",
-    after1: "Microsoft Identity and Access Administrator",
+    after0t: "Erster Job",
+    after0: "Junior-IAM-Engineer oder -Berater bzw. Administrator für Microsoft 365 und Entra ID",
     after2: "PIM, Zugriffsüberprüfungen und Berechtigungsverwaltung im echten Job",
     contactTitle: "Lass uns reden",
     contactLead:
@@ -188,7 +188,7 @@ window.UI = {
     // roadmap
     nowWeek: (n, title) => `Esta semana: <b>semana ${n}</b> · ${title}`,
     before: "Empieza el 2 de diciembre.",
-    afterEnd: "Roadmap completado. Ahora, SC-900 y SC-300.",
+    afterEnd: "Roadmap completado. Ahora, el primer puesto en IAM.",
     months: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
     // desk tooltips, keyed by data-label
     hot: {
@@ -219,7 +219,7 @@ window.UI = {
     prep: "Preparing",
     nowWeek: (n, title) => `This week: <b>week ${n}</b> · ${title}`,
     before: "Starts on 2 December.",
-    afterEnd: "Roadmap done. Next up, SC-900 and SC-300.",
+    afterEnd: "Roadmap done. Next up, the first IAM role.",
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     hot: {
       cal: "Calendar: my path right now",
@@ -249,7 +249,7 @@ window.UI = {
     prep: "In Vorbereitung",
     nowWeek: (n, title) => `Diese Woche: <b>Woche ${n}</b> · ${title}`,
     before: "Beginnt am 2. Dezember.",
-    afterEnd: "Roadmap abgeschlossen. Als Nächstes SC-900 und SC-300.",
+    afterEnd: "Roadmap abgeschlossen. Als Nächstes die erste IAM-Stelle.",
     months: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."],
     hot: {
       cal: "Kalender: mein Weg gerade",

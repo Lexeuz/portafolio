@@ -8,7 +8,7 @@ Web estática en HTML, CSS y JavaScript sin frameworks ni proceso de compilació
 - **Tres idiomas**: español por defecto, inglés y alemán (`?lang=en`, `?lang=de`).
 - **Tarjeta de acceso** colgada de una cinta: se arrastra, se balancea y se gira (anverso con foto, reverso con permisos).
 - **Escritorio ilustrado**: cada objeto abre un proyecto; debajo, la lista completa con filtros.
-- **Camino actual**: roadmap de 13 semanas que marca sola la semana en curso.
+- **Camino actual**: roadmap de 15 semanas que marca sola la semana en curso.
 - **Modo oscuro** con un botón en la esquina; el cambio se revela con una onda que nace del botón.
 - Responsive de 320 px a pantallas grandes, navegable con teclado y respetando «reducir movimiento».
 
