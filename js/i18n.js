@@ -83,7 +83,7 @@ window.I18N = {
     // contact
     contactTitle: "Let's talk",
     contactLead:
-      "I'm looking for my first role in systems administration, L2 support or Microsoft 365, in Valencia, remote or elsewhere in the EU.",
+      "I'm looking for an internship or my first role in IAM, Microsoft 365 and Entra ID, or systems, in Valencia, remote or elsewhere in the EU.",
     toTop: "Back to top",
     close: "Close",
   },
@@ -158,7 +158,7 @@ window.I18N = {
     after2: "PIM, Zugriffsüberprüfungen und Berechtigungsverwaltung im echten Job",
     contactTitle: "Lass uns reden",
     contactLead:
-      "Ich suche meine erste Stelle in der Systemadministration, im 2nd-Level-Support oder rund um Microsoft 365, in Valencia, remote oder anderswo in der EU.",
+      "Ich suche ein Praktikum oder meine erste Stelle in IAM, Microsoft 365 und Entra ID oder in der Systemadministration, in Valencia, remote oder anderswo in der EU.",
     toTop: "Nach oben",
     close: "Schließen",
   },
