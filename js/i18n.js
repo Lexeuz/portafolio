@@ -79,8 +79,6 @@ window.I18N = {
     pathLead:
       "Fifteen weeks, from 2 December to 21 March, to go from zero to identity: Active Directory, Entra ID, OAuth, SAML and SCIM, with the SC-300 exam on 12 March. I log every week in my GitHub lab.",
     afterTitle: "Next",
-    after0t: "First job",
-    after0: "Junior IAM engineer or consultant, or Microsoft 365 and Entra ID administrator",
     after2: "PIM, access reviews and entitlement management in a real job",
     // contact
     contactTitle: "Let's talk",
@@ -157,8 +155,6 @@ window.I18N = {
     pathLead:
       "Fünfzehn Wochen, vom 2. Dezember bis 21. März, von null zur Identität: Active Directory, Entra ID, OAuth, SAML und SCIM, mit der Prüfung SC-300 am 12. März. Jede Woche dokumentiere ich in meinem GitHub-Labor.",
     afterTitle: "Danach",
-    after0t: "Erster Job",
-    after0: "Junior-IAM-Engineer oder -Berater bzw. Administrator für Microsoft 365 und Entra ID",
     after2: "PIM, Zugriffsüberprüfungen und Berechtigungsverwaltung im echten Job",
     contactTitle: "Lass uns reden",
     contactLead:
@@ -188,7 +184,7 @@ window.UI = {
     // roadmap
     nowWeek: (n, title) => `Esta semana: <b>semana ${n}</b> · ${title}`,
     before: "Empieza el 2 de diciembre.",
-    afterEnd: "Roadmap completado. Ahora, el primer puesto en IAM.",
+    afterEnd: "Roadmap completado. Ahora, IAM en la práctica.",
     months: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
     // desk tooltips, keyed by data-label
     hot: {
@@ -219,7 +215,7 @@ window.UI = {
     prep: "Preparing",
     nowWeek: (n, title) => `This week: <b>week ${n}</b> · ${title}`,
     before: "Starts on 2 December.",
-    afterEnd: "Roadmap done. Next up, the first IAM role.",
+    afterEnd: "Roadmap done. Next up, IAM in practice.",
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     hot: {
       cal: "Calendar: my path right now",
@@ -249,7 +245,7 @@ window.UI = {
     prep: "In Vorbereitung",
     nowWeek: (n, title) => `Diese Woche: <b>Woche ${n}</b> · ${title}`,
     before: "Beginnt am 2. Dezember.",
-    afterEnd: "Roadmap abgeschlossen. Als Nächstes die erste IAM-Stelle.",
+    afterEnd: "Roadmap abgeschlossen. Als Nächstes IAM in der Praxis.",
     months: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."],
     hot: {
       cal: "Kalender: mein Weg gerade",

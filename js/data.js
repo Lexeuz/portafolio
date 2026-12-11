@@ -544,7 +544,7 @@
       n: 15,
       s: "2027-03-15",
       e: "2027-03-21",
-      t: L("Portafolio y candidaturas", "Portfolio and applications", "Portfolio und Bewerbungen"),
+      t: L("Portafolio y CV", "Portfolio and CV", "Portfolio und Lebenslauf"),
     },
   ];
 })();
